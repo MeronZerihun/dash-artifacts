@@ -1,0 +1,7 @@
+400860; 0; 1; movsd xmm0, qword ptr [rip+0x200838]
+40086d; 0; 1; movsd xmm0, qword ptr [rip+0x20082b]
+400875; 0; 1; movsd xmm1, qword ptr [rip+0x200823]
+40087d; 0; 1; movsd xmm0, qword ptr [rip+0x20081b]
+400885; 1; 0; addsd xmm1, qword ptr [rip+0x2db]
+40088d; 1; 0; addsd xmm0, qword ptr [rip+0x2db]
+40089b; 1; 0; mulsd xmm0, xmm1

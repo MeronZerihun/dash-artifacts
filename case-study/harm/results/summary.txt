@@ -1,0 +1,18 @@
+households in cache: 1117; analysed (>= 98% of 2013 present): 1029
+parameters: {'min_coverage': 0.98, 'night': (2, 10), 'waking': (14, 46), 'delta': 60, 'max_active_waking': 1, 'min_run': 2, 'max_missing_day': 4, 'low_signal': 0.5, 'onset': (10, 24)}
+delta=30 Wh: 1025 homes usable (4 excluded: absent-like on most days); 373 (36%) with >= 1 multi-day absence; days in multi-day absences per home: median 0, 75th pct 5
+    Easter   : 3.2% of home-days on holiday vs 1.6% on 16 control days (x2.0)
+    Christmas: 4.6% of home-days on holiday vs 1.1% on 7 control days (x4.1)
+    pooled   : 3.9% of home-days on holiday vs 1.5% on 23 control days (x2.6)
+delta=60 Wh: 1019 homes usable (10 excluded: absent-like on most days); 597 (59%) with >= 1 multi-day absence; days in multi-day absences per home: median 4, 75th pct 18
+    Easter   : 6.9% of home-days on holiday vs 3.6% on 16 control days (x1.9)
+    Christmas: 9.6% of home-days on holiday vs 2.2% on 7 control days (x4.3)
+    pooled   : 8.2% of home-days on holiday vs 3.2% on 23 control days (x2.6)
+delta=120 Wh: 972 homes usable (57 excluded: absent-like on most days); 738 (76%) with >= 1 multi-day absence; days in multi-day absences per home: median 12, 75th pct 34
+    Easter   : 9.7% of home-days on holiday vs 4.9% on 16 control days (x2.0)
+    Christmas: 15.0% of home-days on holiday vs 3.6% on 7 control days (x4.1)
+    pooled   : 12.3% of home-days on holiday vs 4.5% on 23 control days (x2.8)
+panels A/B (2013-08): MAC000841 (longest absence 27 days, 4 active days) vs MAC003049 (no absent-like day); bills 1872 p vs 1872 p
+figure: results/harm_figure.pdf
+secondary: median weekday morning onset 6.50 h, weekend 7.00 h
+what the provider needs: one bill per month; what the trace holds: 1488 half-hourly readings (2013-08)

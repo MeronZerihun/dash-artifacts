@@ -1,0 +1,23 @@
+[DASH] reference linear dToU bill         L_t=708a787a45ebec90dc4613d1dab73651  value-independent=yes
+[DASH] reference linear flat bill         L_t=fa2934bb7ecf71be83c8a99a4b2abdaa  value-independent=yes
+[DASH] reference linear peak half-hour    L_t=0ce9180b04b6cefc8efbcc878f647a60  value-independent=yes
+[DASH] reference linear High-band energy  L_t=1cc8af02fc2a500f14ceda46cc14ba6c  value-independent=yes
+[DASH] reference tree   dToU bill         L_t=7e78ed17371ae72b9ab3234fda076ad2  value-independent=yes
+[DASH] reference tree   flat bill         L_t=3e04c119f6ca1d75cad667c696a77403  value-independent=yes
+[DASH] reference tree   peak half-hour    L_t=e2df9ae77d682d52ae5c5aad81638f7f  value-independent=yes
+[DASH] reference tree   High-band energy  L_t=921cb34944cb6872500a126778f45e09  value-independent=yes
+[DASH] household=MAC002951 month=2013-07 shape=linear V=d6da168db51db072 hashed_ops=14926 (add=5986 mul=2977 div=3 eq=1489 gt=1488 cmov=2977) mints=6
+[DASH] household=MAC002951 month=2013-07 shape=tree V=d6da168db51db072 hashed_ops=14926 (add=5986 mul=2977 div=3 eq=1489 gt=1488 cmov=2977) mints=6
+LCL household: MAC002951  month: 2013-07  slots: 1488  missing: 0
+dToU bill (pence): 846
+Flat-tariff bill (pence): 987
+Peak half-hour (Wh): 452
+High-band energy (Wh): 1214
+[DASH] household=MAC003157 month=2013-07 shape=linear V=45c0b5f452a3b13d hashed_ops=14926 (add=5986 mul=2977 div=3 eq=1489 gt=1488 cmov=2977) mints=6
+[DASH] household=MAC003157 month=2013-07 shape=tree V=45c0b5f452a3b13d hashed_ops=14926 (add=5986 mul=2977 div=3 eq=1489 gt=1488 cmov=2977) mints=6
+LCL household: MAC003157  month: 2013-07  slots: 1488  missing: 0
+dToU bill (pence): 6348
+Flat-tariff bill (pence): 7125
+Peak half-hour (Wh): 1545
+High-band energy (Wh): 12054
+[DASH] honest rounds: all disclosures released, both shapes agree

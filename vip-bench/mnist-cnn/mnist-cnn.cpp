@@ -1,0 +1,121 @@
+#include <unistd.h>
+#include <stdlib.h>
+#include <assert.h>
+
+#include "../config.h"
+#include "kann_data.h"
+#include "kann.h"
+
+int main(int argc, char *argv[])
+{
+	VIP_INIT;
+
+	kann_t *ann;
+	kann_data_t *x, *y;
+	char *fn_in = 0 /*, *fn_out = 0 */;
+	int c, /* mini_size = 64, max_epoch = 20, max_drop_streak = 10, */ seed = 131, n_h_fc = 128, n_h_flt = 32 /*, n_threads = 1 */;
+	float /* lr = 0.001f, */ dropout = 0.2f /*, frac_val = 0.1f */;
+
+	// Hardcode command args
+	fn_in = "mnist-cnn.kan";
+	// while ((c = getopt(argc, argv, "i:o:m:h:f:d:s:t:v:")) >= 0) {
+	// 	// 	if (c == 'i') {fn_in = optarg; printf("%s\n", optarg);}
+	// // #ifdef notdef
+	// // 		else if (c == 'o') fn_out = optarg;
+	// // 		else if (c == 'm') max_epoch = atoi(optarg);
+	// // 		else if (c == 'd') dropout = atof(optarg);
+	// // 		else if (c == 't') n_threads = atoi(optarg);
+	// // 		else if (c == 'v') frac_val = atof(optarg);
+	// // #endif
+	// 		// else if (c == 'h') n_h_fc = atoi(optarg);
+	// 		// else if (c == 'f') n_h_flt = atoi(optarg);
+	// 		// else if (c == 's') seed = atoi(optarg);
+	// 	}
+
+	// // 	if (argc - optind == 0 || (argc - optind == 1 && fn_in == 0)) {
+	// // 		FILE *fp = stdout;
+	// // 		fprintf(fp, "Usage: mnist-cnn [-i model] [-o model] [-t nThreads] <x.knd> [y.knd]\n");
+	// // 		return 1;
+	// // 	}
+
+	kad_trap_fe();
+	kann_srand(seed);
+	if (fn_in)
+	{
+		printf("load knn...\n");
+		ann = kann_load(fn_in);
+	}
+	// else {
+	// 	kad_node_t *t;
+	// 	t = kad_feed(4, 1, 1, 28, 28), t->ext_flag |= KANN_F_IN;
+	// 	t = kad_relu(kann_layer_conv2d(t, n_h_flt, 3, 3, 1, 1, 0, 0)); // 3x3 kernel; 1x1 stride; 0x0 padding
+	// 	t = kad_relu(kann_layer_conv2d(t, n_h_flt, 3, 3, 1, 1, 0, 0));
+	// 	t = kad_max2d(t, 2, 2, 2, 2, 0, 0); // 2x2 kernel; 2x2 stride; 0x0 padding
+	// 	t = kann_layer_dropout(t, dropout);
+	// 	t = kann_layer_dense(t, n_h_fc);
+	// 	t = kad_relu(t);
+	// 	t = kann_layer_dropout(t, dropout);
+	// 	ann = kann_new(kann_layer_cost(t, 10, KANN_C_CEB), 0);
+	// }
+
+	printf("load x...\n");
+	x = kann_data_read("mnist-test-x.knd");
+	assert(x->n_col == 28 * 28);
+	printf("load y...\n");
+	y = argc - optind >= 2 ? kann_data_read(argv[optind + 1]) : 0;
+
+	// LB:
+	printf("test...\n");
+	for (int i = 0; i < 1; i++)
+	{
+		for (int j = 0; j < 10; j++)
+		{
+			printf("x->x[%d][%d] = %f\n", i, j, VIP_DEC(x->x[i][j]));
+		}
+	}
+	// printf("%.3g/%.3g", y->x[0][0], VIP_DEC(y->x[0][0]));
+	printf("ann->x[0] = %f\n", VIP_DEC(ann->x[0]));
+	printf("ann->g[0] = %f\n", VIP_DEC(ann->g[0]));
+	printf("ann->c[0] = %f\n", VIP_DEC(ann->c[0]));
+
+	assert(!y);
+
+#ifdef notdef
+	if (y)
+	{ // training
+		assert(y->n_col == 10);
+		if (n_threads > 1)
+			kann_mt(ann, n_threads, mini_size);
+		kann_train_fnn1(ann, lr, mini_size, max_epoch, max_drop_streak, frac_val, x->n_row, x->x, y->x);
+		if (fn_out)
+			kann_save(fn_out, ann);
+		kann_data_free(y);
+	}
+	else
+#endif
+	{ // applying
+		int i, j, n_out;
+		kann_switch(ann, 0);
+		n_out = kann_dim_out(ann);
+		assert(n_out == 10);
+		for (i = 0; i < x->n_row; ++i)
+		{
+			printf("applying knn to row %d...\n", i);
+			VIP_ENCFLOAT *y;
+			y = kann_apply1(ann, x->x[i]);
+			if (x->rname)
+				printf("%s\t", x->rname[i]);
+			for (j = 0; j < n_out; ++j)
+			{
+				if (j)
+					putchar('\t');
+				printf("%.3g", VIP_DEC(y[j]) + 1.0f - 1.0f);
+			}
+			putchar('\n');
+		}
+	}
+
+	kann_data_free(x);
+	kann_delete(ann);
+	return 0;
+}

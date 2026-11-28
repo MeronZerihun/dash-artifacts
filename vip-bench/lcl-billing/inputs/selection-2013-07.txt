@@ -1,0 +1,5 @@
+month 2013-07: 1488 slots; 1088 dToU households with data, 1065 with >= 98% coverage
+LOW  (5th pct):  MAC002951  69.4 kWh  1488/1488 slots
+HIGH (95th pct): MAC003157  500.8 kWh  1488/1488 slots
+eligible range: 0.0 - 1679.0 kWh
+command: scripts/make_input.py --readings lcl_dtou_2013.csv --tariff tariffs.xlsx --month 2013-07

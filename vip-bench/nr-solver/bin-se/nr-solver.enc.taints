@@ -1,0 +1,56 @@
+401540; 0; 1; movsd xmm0, qword ptr [rip+0x202df8]
+401548; 0; 1; mov rax, qword ptr [rip+0x202de9]
+401554; 1; 0; test rax, rax
+401557; 1; 1; setnz byte ptr [rsp]
+4018a4; 0; 1; movsd xmm0, qword ptr [rip+0x202a94]
+4018ac; 0; 1; mov rax, qword ptr [rip+0x202a85]
+4018b3; 1; 0; addsd xmm0, qword ptr [rip+0xdd5]
+4018bb; 1; 0; test rax, rax
+4018be; 1; 1; setnz byte ptr [rdi]
+4018c3; 0; 1; movsd qword ptr [rsp+0x8], xmm0
+4018e2; 0; 1; movsd xmm0, qword ptr [rsp+0x8]
+401784; 1; 0; mulsd xmm0, xmm0
+4017a6; 1; 0; subsd xmm0, qword ptr [rip+0x202bc2]
+4018f4; 0; 1; movsd xmm1, qword ptr [rip+0x202a44]
+4018fc; 0; 1; mov rdx, qword ptr [rip+0x202a35]
+401903; 1; 0; movq rsi, xmm0
+401908; 1; 0; ucomisd xmm4, xmm0
+40190c; 1; 0; subsd xmm1, xmm0
+401910; 1; 0; setnbe al
+401913; 1; 0; add rax, rdx
+401916; 1; 0; movq rcx, xmm1
+40191b; 1; 0; setnz al
+40191e; 1; 0; test al, al
+401920; 1; 0; cmovz rax, rsi
+401924; 1; 0; cmovnz rax, rcx
+401928; 0; 1; movsd xmm0, qword ptr [rip+0x202a10]
+401930; 0; 1; mov qword ptr [rsp+0x10], rax
+40193d; 1; 1; addsd xmm0, qword ptr [rsp+0x10]
+401943; 0; 1; mov rdx, qword ptr [rip+0x2029ee]
+40194d; 1; 0; ucomisd xmm6, xmm0
+401951; 0; 1; movsd xmm0, qword ptr [rsp+0x8]
+401957; 1; 0; setnb al
+40195a; 1; 0; add rax, rdx
+40195d; 1; 1; setnz byte ptr [rbp]
+4017c4; 1; 0; addsd xmm0, xmm0
+401964; 0; 1; movsd qword ptr [rsp+0x10], xmm0
+40196d; 0; 1; movsd xmm0, qword ptr [rsp+0x8]
+401976; 1; 1; divsd xmm0, qword ptr [rsp+0x10]
+40197c; 0; 1; movzx eax, byte ptr [rbp]
+401980; 0; 1; movsd xmm3, qword ptr [rsp+0x8]
+401986; 1; 0; movapd xmm2, xmm3
+40198a; 1; 0; movq rcx, xmm3
+40198f; 1; 0; subsd xmm2, xmm0
+401993; 1; 0; movq rdx, xmm2
+401998; 1; 0; test al, al
+40199a; 1; 0; cmovz rax, rdx
+40199e; 1; 0; cmovnz rax, rcx
+4019a2; 0; 1; movsd xmm0, qword ptr [rip+0x202996]
+4019aa; 0; 1; mov qword ptr [rsp+0x8], rax
+4019b3; 1; 1; addsd xmm0, qword ptr [rsp+0x8]
+4019bc; 0; 1; movsd qword ptr [rsp+0x8], xmm0
+4019ca; 0; 1; movsd xmm0, qword ptr [rsp+0x8]
+40158b; 0; 1; movzx edx, byte ptr [rsp]
+4015c0; 1; 0; sbb edx, edx
+4015c6; 1; 0; and edx, 0xfffffff2
+4015c9; 1; 0; add edx, 0x74

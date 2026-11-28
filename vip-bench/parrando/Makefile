@@ -1,0 +1,15 @@
+
+LOCAL_CFLAGS=
+LOCAL_LIBS=
+IMPORT_ENC_LIB=yes
+
+PROG=parrando
+OBJS=parrando.o ../common/utils.o
+
+include ../Makefile
+
+test: $(TARGET_EXE)
+	-$(TARGET_SIM) $(TARGET_EXE) > FOO
+	$(TARGET_DIFF) FOO parrando.out
+	rm -f FOO
+

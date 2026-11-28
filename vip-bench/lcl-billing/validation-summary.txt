@@ -1,0 +1,10 @@
+lcl-billing validation: PASSED (2026-11-05T04:20:57+00:00)
+data: lcl_dtou_2013.csv, tariff: tariffs.xlsx, python: Python 3.11.18
+households: 1 sampled from 1032 with >= 95% 2013 coverage
+months: 2013-03
+household-months billed and matched: 1 (each checked in NA and DO modes, all enabled reduction shapes)
+household-months skipped for missing data: 0
+result line: pass=2 fail=0 skipped=0
+runtime: 21s
+households:
+  MAC002533

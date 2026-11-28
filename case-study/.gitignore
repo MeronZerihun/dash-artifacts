@@ -1,0 +1,12 @@
+# Low Carbon London data: downloaded by scripts/fetch_data.sh, never committed
+data/
+*.zip
+*.npz
+
+# Generated inputs and build outputs (expected results live in */results/)
+dash-model/inputs/
+dash-model/build/
+harm/build/
+
+__pycache__/
+*.pyc

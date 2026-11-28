@@ -1,0 +1,50 @@
+Simulating 100 trials ...
+22 wins, 2 losses, 76 draws
+Average trial length = 906.3
+Site visits: 0 - 31377%, 1 - 28084%, 2 - 31169%
+Site occupancy: 0 mod 3: 34.621%, 1 mod 3: 30.9875%, 2 mod 3: 34.3915%
+Simulating 100 trials ...
+15 wins, 5 losses, 80 draws
+Average trial length = 937.88
+Site visits: 0 - 63828%, 1 - 58651%, 2 - 61939%
+Site occupancy: 0 mod 3: 68.0556%, 1 mod 3: 62.5357%, 2 mod 3: 66.0415%
+Simulating 100 trials ...
+17 wins, 3 losses, 80 draws
+Average trial length = 938.5
+Site visits: 0 - 96182%, 1 - 88967%, 2 - 93119%
+Site occupancy: 0 mod 3: 102.485%, 1 mod 3: 94.797%, 2 mod 3: 99.2211%
+Simulating 100 trials ...
+24 wins, 5 losses, 71 draws
+Average trial length = 918.51
+Site visits: 0 - 127792%, 1 - 118961%, 2 - 123366%
+Site occupancy: 0 mod 3: 139.13%, 1 mod 3: 129.515%, 2 mod 3: 134.311%
+Simulating 100 trials ...
+15 wins, 3 losses, 82 draws
+Average trial length = 945.74
+Site visits: 0 - 160467%, 1 - 150348%, 2 - 153878%
+Site occupancy: 0 mod 3: 169.673%, 1 mod 3: 158.974%, 2 mod 3: 162.706%
+Simulating 100 trials ...
+16 wins, 3 losses, 81 draws
+Average trial length = 948.51
+Site visits: 0 - 192989%, 1 - 181341%, 2 - 185214%
+Site occupancy: 0 mod 3: 203.465%, 1 mod 3: 191.185%, 2 mod 3: 195.268%
+Simulating 100 trials ...
+17 wins, 3 losses, 80 draws
+Average trial length = 941.76
+Site visits: 0 - 225441%, 1 - 210498%, 2 - 217781%
+Site occupancy: 0 mod 3: 239.383%, 1 mod 3: 223.516%, 2 mod 3: 231.249%
+Simulating 100 trials ...
+21 wins, 6 losses, 73 draws
+Average trial length = 897.63
+Site visits: 0 - 256566%, 1 - 239452%, 2 - 247465%
+Site occupancy: 0 mod 3: 285.826%, 1 mod 3: 266.76%, 2 mod 3: 275.687%
+Simulating 100 trials ...
+21 wins, 6 losses, 73 draws
+Average trial length = 916.81
+Site visits: 0 - 288291%, 1 - 268730%, 2 - 278143%
+Site occupancy: 0 mod 3: 314.45%, 1 mod 3: 293.114%, 2 mod 3: 303.381%
+Simulating 100 trials ...
+18 wins, 10 losses, 72 draws
+Average trial length = 910.18
+Site visits: 0 - 319555%, 1 - 298289%, 2 - 308338%
+Site occupancy: 0 mod 3: 351.09%, 1 mod 3: 327.725%, 2 mod 3: 338.766%

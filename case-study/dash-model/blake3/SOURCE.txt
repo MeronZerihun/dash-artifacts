@@ -1,0 +1,6 @@
+BLAKE3 C reference implementation, release 1.5.4, from github.com/BLAKE3-team/BLAKE3 (CC0-1.0 / Apache-2.0). Portable code only (no SIMD).
+82584e94af37ed895b43159b359845879a49b9f792c17828538e51a5b28db5ac  blake3.c
+6cab4b80158d02ec5c65351c25850926d13ec60216d6cc597deca6f4b17b6c0f  blake3_dispatch.c
+2bc25b0dad67b4329d0b49cfa075ab2b0d04e424addbddc4e9c389c52a192524  blake3_portable.c
+7e6022d0fe716bc1695d71c9b0e7fccd35b99f5c7d7f7f5804430cc303ae99bf  blake3.h
+7a801b6a09e9a2fc35f7520ef584d22d70521867ab701f25ccf0409409dfe8f1  blake3_impl.h

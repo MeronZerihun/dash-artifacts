@@ -1,0 +1,51 @@
+The LDA/Score will have a function of LDA = inf*(x-mean(datax)) + -inf*(y-mean(datay))
+
+The classes will be separated by score with 0 as the middle,
+so scores with positive values are probably in one class while negative scores are in the other are separated by scores above zero and scores below zero
+
+//////////////////TRAINING RESULT////////////////////
+DataX	Datay	Score	Class
+2	21	-nan	CLASS1
+19	61	-nan	CLASS1
+2	37	-nan	CLASS1
+16	59	-nan	CLASS1
+37	127	-nan	CLASS1
+11	73	-inf	CLASS1
+26	110	-nan	CLASS1
+24	114	-nan	CLASS1
+12	55	-inf	CLASS1
+27	110	-nan	CLASS1
+27	110	-nan	CLASS2
+37	80	-nan	CLASS2
+2	-15	-nan	CLASS2
+6	21	-nan	CLASS2
+14	31	inf	CLASS2
+19	29	-nan	CLASS2
+4	-13	-nan	CLASS2
+1	-4	-nan	CLASS2
+9	30	-nan	CLASS2
+6	3	inf	CLASS2
+
+//////////////////TESTING RESULT////////////////////
+DataX	Datay	CLASS	Prediction
+9	47	CLASS1	CLASS2
+22	75	CLASS1	CLASS2
+16	76	CLASS1	CLASS2
+13	55	CLASS1	CLASS1
+6	53	CLASS1	CLASS1
+36	118	CLASS1	CLASS2
+1	45	CLASS1	CLASS2
+9	55	CLASS1	CLASS1
+17	90	CLASS1	CLASS2
+34	134	CLASS1	CLASS2
+35	104	CLASS2	CLASS2
+9	11	CLASS2	CLASS2
+36	94	CLASS2	CLASS2
+37	115	CLASS2	CLASS2
+15	25	CLASS2	CLASS2
+2	3	CLASS2	CLASS2
+2	-21	CLASS2	CLASS2
+6	10	CLASS2	CLASS2
+36	110	CLASS2	CLASS2
+20	33	CLASS2	CLASS2
+3.5

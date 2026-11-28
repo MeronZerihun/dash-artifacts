@@ -1,0 +1,12 @@
+gem5 Simulator System.  http://gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 compiled Nov  7 2026 21:58:17
+gem5 started Nov  7 2026 22:01:27
+gem5 executing on 4e637f38a7ae, pid 3999166
+command line: /root/dash/priv-gem5/build/X86/gem5.opt --debug-flags=ExecEnable --debug-file=debug.out --stats-file=stats.txt /root/dash/priv-gem5/configs/priv/vip-bench/distinctness-enc.py 3
+
+Encrypted latency: 3
+Global frequency set at 1000000000000 ticks per second
+Beginning simulation!
+Exiting @ tick %i because %s 4126544000 exiting with last active thread context

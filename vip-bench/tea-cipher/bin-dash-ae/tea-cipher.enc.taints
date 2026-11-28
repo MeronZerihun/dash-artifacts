@@ -1,0 +1,109 @@
+401541; 0; 1; mov rax, qword ptr [rip+0x202c38]
+40156c; 0; 1; mov dword ptr [rsp+0x160], eax
+401573; 0; 1; mov rax, qword ptr [rip+0x202c06]
+40157a; 0; 1; mov dword ptr [rsp+0x198], eax
+401581; 0; 1; mov rax, qword ptr [rip+0x202bf8]
+401588; 0; 1; mov dword ptr [rsp+0x1d0], eax
+40158f; 0; 1; mov rax, qword ptr [rip+0x202bea]
+401596; 0; 1; mov dword ptr [rsp+0x208], eax
+40159d; 0; 1; mov rax, qword ptr [rip+0x202bdc]
+4015a4; 0; 1; mov rax, qword ptr [rip+0x202bd5]
+4015ab; 0; 1; mov rax, qword ptr [rip+0x202bce]
+4015b2; 0; 1; mov dword ptr [rsp+0x80], eax
+4015b9; 0; 1; mov rax, qword ptr [rip+0x202bc0]
+4015c0; 0; 1; mov dword ptr [rsp+0xb8], eax
+4015c7; 0; 1; mov rax, qword ptr [rip+0x202bb2]
+4015ce; 0; 1; mov dword ptr [rsp+0xf0], eax
+4015d5; 0; 1; mov rax, qword ptr [rip+0x202ba4]
+4015dc; 0; 1; mov dword ptr [rsp+0x128], eax
+4015f8; 0; 1; mov rdx, qword ptr [rip+0x202b81]
+401607; 1; 0; add edx, esi
+401609; 0; 1; mov dword ptr [rcx-0x38], edx
+401618; 0; 1; mov rax, qword ptr [rip+0x202b61]
+401634; 1; 0; add eax, 0x2da2850e
+401639; 0; 1; mov dword ptr [rsp+0x10], eax
+40163d; 0; 1; mov rax, qword ptr [rip+0x202b3c]
+401644; 1; 0; add eax, 0xd9664d
+401649; 0; 1; mov dword ptr [rsp+0x48], eax
+401933; 0; 1; mov rax, qword ptr [rdi]
+401936; 0; 1; mov qword ptr [rsp], rax
+401970; 0; 1; mov rax, qword ptr [rdi+0x38]
+401974; 0; 1; mov qword ptr [rsp+0x40], rax
+4019aa; 0; 1; mov r8, qword ptr [rip+0x2027cf]
+4019b1; 0; 1; mov r10, qword ptr [rip+0x2027c8]
+4019b8; 0; 1; mov ecx, dword ptr [rdi]
+4019ba; 0; 1; mov r12d, dword ptr [rdx]
+4019bd; 0; 1; mov ebp, dword ptr [rdx+0x38]
+4019c0; 0; 1; mov ebx, dword ptr [rdx+0x70]
+4019c3; 0; 1; mov r11d, dword ptr [rdx+0xa8]
+4019ca; 0; 1; mov edi, dword ptr [rdi+0x38]
+4019cd; 1; 0; sub r10d, 0x61c88647
+4019d9; 1; 0; add r8d, r10d
+4019e0; 1; 0; mov eax, edi
+4019e2; 1; 0; lea edx, ptr [rdi+r8*1]
+4019e6; 1; 0; shr eax, 0x5
+4019e9; 1; 0; add eax, ebp
+4019eb; 1; 0; xor eax, edx
+4019ed; 1; 0; mov edx, edi
+4019ef; 1; 0; shl edx, 0x4
+4019f2; 1; 0; add edx, r12d
+4019f5; 1; 0; xor eax, edx
+4019f7; 1; 0; add ecx, eax
+4019f9; 1; 0; mov eax, ecx
+4019fb; 1; 0; mov edx, ecx
+4019fd; 1; 0; shl eax, 0x4
+401a00; 1; 0; shr edx, 0x5
+401a03; 1; 0; lea r13d, ptr [rax+rbx*1]
+401a07; 1; 0; lea eax, ptr [rdx+r11*1]
+401a0b; 1; 0; lea edx, ptr [rcx+r8*1]
+401a0f; 1; 0; add r8d, r10d
+401a12; 1; 0; xor eax, r13d
+401a15; 1; 0; xor eax, edx
+401a17; 1; 0; add edi, eax
+401a1f; 0; 1; mov dword ptr [rsp], ecx
+401a22; 0; 1; mov rax, qword ptr [rsp]
+401a26; 0; 1; mov dword ptr [rsp+0x40], edi
+401a2a; 0; 1; mov qword ptr [rsi], rax
+401a63; 0; 1; mov rax, qword ptr [rsp+0x40]
+401a68; 0; 1; mov qword ptr [rsi+0x38], rax
+401af3; 0; 1; mov rax, qword ptr [rdi]
+401af6; 0; 1; mov qword ptr [rsp], rax
+401b30; 0; 1; mov rax, qword ptr [rdi+0x38]
+401b34; 0; 1; mov qword ptr [rsp+0x40], rax
+401b6a; 0; 1; mov ecx, dword ptr [rdi]
+401b6c; 0; 1; mov r12d, dword ptr [rdx]
+401b6f; 0; 1; mov ebp, dword ptr [rdx+0x38]
+401b72; 0; 1; mov ebx, dword ptr [rdx+0x70]
+401b7a; 0; 1; mov rax, qword ptr [rip+0x2025ff]
+401b81; 0; 1; mov r10, qword ptr [rip+0x2025f8]
+401b88; 0; 1; mov r11d, dword ptr [rdx+0xa8]
+401b8f; 0; 1; mov edi, dword ptr [rdi+0x38]
+401b92; 1; 0; lea r8d, ptr [rax-0x3910c8e0]
+401b99; 1; 0; sub r10d, 0x61c88647
+401ba0; 1; 0; mov eax, ecx
+401ba2; 1; 0; lea edx, ptr [rcx+r8*1]
+401ba6; 1; 0; shr eax, 0x5
+401ba9; 1; 0; add eax, r11d
+401bac; 1; 0; xor eax, edx
+401bae; 1; 0; mov edx, ecx
+401bb0; 1; 0; shl edx, 0x4
+401bb3; 1; 0; add edx, ebx
+401bb5; 1; 0; xor eax, edx
+401bb7; 1; 0; sub edi, eax
+401bb9; 1; 0; mov eax, edi
+401bbb; 1; 0; mov edx, edi
+401bbd; 1; 0; shl eax, 0x4
+401bc0; 1; 0; shr edx, 0x5
+401bc3; 1; 0; lea r13d, ptr [rax+r12*1]
+401bc7; 1; 0; lea eax, ptr [rdx+rbp*1]
+401bca; 1; 0; lea edx, ptr [rdi+r8*1]
+401bce; 1; 0; sub r8d, r10d
+401bd1; 1; 0; xor eax, r13d
+401bd4; 1; 0; xor eax, edx
+401bd6; 1; 0; sub ecx, eax
+401bde; 0; 1; mov dword ptr [rsp], ecx
+401be1; 0; 1; mov rax, qword ptr [rsp]
+401be5; 0; 1; mov dword ptr [rsp+0x40], edi
+401be9; 0; 1; mov qword ptr [rsi], rax
+401c22; 0; 1; mov rax, qword ptr [rsp+0x40]
+401c27; 0; 1; mov qword ptr [rsi+0x38], rax

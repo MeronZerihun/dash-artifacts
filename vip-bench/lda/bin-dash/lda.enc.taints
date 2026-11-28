@@ -1,0 +1,589 @@
+402140; 0; 1; movsd xmm0, qword ptr [rip+0x2080d8]
+40214c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402160; 0; 1; movsd xmm0, qword ptr [rip+0x2080b8]
+40216c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402180; 0; 1; movsd xmm0, qword ptr [rip+0x208098]
+40218c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+4021a0; 0; 1; movsd xmm0, qword ptr [rip+0x208078]
+4021ac; 0; 1; movsd qword ptr [rax-0x28], xmm0
+4021c0; 0; 1; movsd xmm0, qword ptr [rip+0x208058]
+4021cc; 0; 1; movsd qword ptr [rax-0x28], xmm0
+4021e0; 0; 1; movsd xmm0, qword ptr [rip+0x208038]
+4021ec; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402200; 0; 1; movsd xmm0, qword ptr [rip+0x208018]
+40220c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402220; 0; 1; movsd xmm0, qword ptr [rip+0x207ff8]
+40222c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402240; 0; 1; movsd xmm0, qword ptr [rip+0x207fd8]
+40224c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402260; 0; 1; movsd xmm0, qword ptr [rip+0x207fb8]
+40226c; 0; 1; movsd qword ptr [rax-0x28], xmm0
+402280; 0; 1; mov rdx, qword ptr [rip+0x207f89]
+40228b; 0; 1; mov dword ptr [rax-0x28], edx
+402293; 0; 1; movsd xmm0, qword ptr [rip+0x207f85]
+4022a5; 0; 1; movsd qword ptr [rip+0x20fe33], xmm0
+4022ad; 0; 1; movsd xmm0, qword ptr [rip+0x207f6b]
+4022b5; 0; 1; movsd qword ptr [rip+0x20fde3], xmm0
+4022c0; 0; 1; movsd xmm0, qword ptr [rip+0x207f58]
+4022cc; 0; 1; movsd qword ptr [rax-0x28], xmm0
+4022e0; 0; 1; movsd xmm0, qword ptr [rip+0x207f38]
+4022ec; 0; 1; movsd qword ptr [rax-0x28], xmm0
+401a27; 0; 1; movsd xmm0, qword ptr [rip+0x2087f1]
+401a2f; 1; 0; addsd xmm0, xmm2
+401a33; 0; 1; movsd qword ptr [rip+0x2106a5], xmm0
+401a3b; 0; 1; movsd xmm0, qword ptr [rip+0x2087dd]
+401a43; 1; 0; addsd xmm0, xmm2
+401a47; 0; 1; movsd qword ptr [rip+0x210651], xmm0
+4024d5; 0; 1; movsd xmm1, qword ptr [rip+0x207d43]
+4024f0; 1; 0; addsd xmm0, xmm1
+4024f4; 0; 1; movsd qword ptr [rbx+0x640ef8], xmm0
+40250e; 1; 1; mulsd xmm0, qword ptr [rbx+0x640ef8]
+402521; 1; 0; addsd xmm0, qword ptr [rsp+0x8]
+40252b; 1; 0; addsd xmm0, xmm1
+40252f; 0; 1; movsd qword ptr [rbx+0x6391f8], xmm0
+402537; 0; 1; mov rax, qword ptr [rbx+0x6391f8]
+40253e; 0; 1; mov qword ptr [rbx+0x6314f8], rax
+40257d; 0; 1; mov rax, qword ptr [rbx+0x640ef8]
+402584; 0; 1; mov qword ptr [rbx+0x635378], rax
+4025d0; 0; 1; movsd xmm1, qword ptr [rip+0x207c48]
+4025e7; 1; 0; addsd xmm0, xmm1
+4025eb; 0; 1; movsd qword ptr [rbx+0x625978], xmm0
+402605; 1; 1; mulsd xmm0, qword ptr [rbx+0x625978]
+402618; 1; 0; addsd xmm0, qword ptr [rsp+0x8]
+402622; 1; 0; addsd xmm0, xmm1
+402626; 0; 1; movsd qword ptr [rbx+0x621af8], xmm0
+40265e; 0; 1; movsd xmm1, qword ptr [rip+0x207bba]
+40267d; 1; 0; addsd xmm0, xmm1
+402681; 0; 1; movsd qword ptr [rbp-0x28], xmm0
+40269b; 1; 1; mulsd xmm0, qword ptr [rbp-0x28]
+4026a9; 1; 0; addsd xmm1, xmm0
+4026b7; 1; 0; subsd xmm1, xmm0
+4026bb; 0; 1; movsd qword ptr [rbx+0x63d078], xmm1
+4026c3; 0; 1; mov rax, qword ptr [rbx+0x63d078]
+4026ca; 0; 1; mov qword ptr [rbx+0x6297f8], rax
+402709; 0; 1; mov rax, qword ptr [rbp-0x28]
+40270d; 0; 1; mov qword ptr [rbx+0x62d678], rax
+40274e; 0; 1; movsd xmm1, qword ptr [rip+0x207aca]
+402765; 1; 0; addsd xmm0, xmm1
+402769; 0; 1; movsd qword ptr [rbx+0x61dc78], xmm0
+402786; 1; 1; mulsd xmm0, qword ptr [rbx+0x61dc78]
+402797; 1; 0; addsd xmm1, xmm0
+4027a5; 1; 0; subsd xmm1, xmm0
+4027a9; 0; 1; movsd qword ptr [rbx+0x619df8], xmm1
+401a65; 0; 1; movsd xmm0, qword ptr [rip+0x2087b3]
+401a6d; 1; 0; addsd xmm0, xmm1
+401a78; 1; 1; addsd xmm0, qword ptr [rax]
+401a9e; 1; 0; divsd xmm0, xmm1
+401aa2; 0; 1; movsd qword ptr [rbp-0x180], xmm0
+401aaa; 0; 1; movsd xmm0, qword ptr [rip+0x20876e]
+401ab2; 1; 0; addsd xmm0, xmm2
+401ac0; 1; 1; addsd xmm0, qword ptr [rax]
+401acd; 1; 0; divsd xmm0, xmm1
+401afc; 0; 1; mov rax, qword ptr [rip+0x20870d]
+401b03; 0; 1; movsd qword ptr [rbp-0x178], xmm0
+40288f; 0; 1; movsd xmm0, qword ptr [rip+0x207989]
+402897; 1; 0; addsd xmm0, xmm7
+4028c0; 1; 1; addsd xmm0, qword ptr [rax]
+4028db; 1; 0; divsd xmm0, xmm7
+4028e9; 0; 1; movsd qword ptr [rsp+0x10], xmm0
+4028ef; 0; 1; movsd xmm0, qword ptr [rip+0x207929]
+4028f7; 1; 0; addsd xmm0, xmm7
+402900; 1; 1; addsd xmm0, qword ptr [rax]
+40290d; 1; 0; divsd xmm0, qword ptr [rsp+0x20]
+40291d; 0; 1; movsd xmm1, qword ptr [rip+0x2078fb]
+402925; 1; 0; addsd xmm1, xmm3
+402929; 0; 1; movsd qword ptr [rsp+0x8], xmm0
+40292f; 0; 1; movsd xmm0, qword ptr [rip+0x2078e9]
+402940; 0; 1; movsd xmm0, qword ptr [r14]
+40294e; 0; 1; movsd qword ptr [rsp+0x20], xmm1
+40295c; 1; 1; subsd xmm0, qword ptr [rsp+0x18]
+402962; 0; 1; movsd qword ptr [rsp+0x68], xmm0
+406020; 0; 1; movsd xmm1, qword ptr [rip+0x204210]
+406028; 0; 1; mov rdx, qword ptr [rip+0x204201]
+40602f; 0; 1; movsd xmm0, qword ptr [rip+0x204201]
+406039; 1; 0; addsd xmm1, qword ptr [rip+0x21ff]
+406046; 1; 0; addsd xmm0, qword ptr [rip+0x2402]
+406051; 1; 0; add rdx, rcx
+406054; 1; 0; setnz cl
+406057; 1; 0; movq r9, xmm1
+40605c; 1; 0; movq rdi, xmm0
+406061; 1; 0; test cl, cl
+406063; 1; 0; cmovz rcx, r9
+406067; 1; 0; cmovnz rcx, rdi
+40606b; 0; 1; movsd xmm0, qword ptr [rip+0x2041c5]
+406073; 0; 1; mov qword ptr [rsp-0x8], rcx
+406078; 0; 1; movsd xmm1, qword ptr [rsp+0x8]
+40607e; 1; 0; test rdx, rdx
+406081; 1; 1; addsd xmm0, qword ptr [rsp-0x8]
+406087; 1; 0; setz r8b
+40608b; 1; 0; movq rcx, xmm1
+406090; 1; 0; movq rdx, xmm0
+406095; 1; 0; test r8b, r8b
+406098; 1; 0; cmovz rdx, rdx
+40609c; 1; 0; cmovnz rdx, rcx
+4060a0; 0; 1; movsd xmm0, qword ptr [rip+0x204190]
+4060a8; 0; 1; mov qword ptr [rsp-0x8], rdx
+4060b5; 1; 1; addsd xmm0, qword ptr [rsp-0x8]
+4060bb; 0; 1; movsd qword ptr [rax], xmm0
+4060c8; 1; 0; movapd xmm2, xmm1
+4060cc; 1; 0; movq rdi, xmm0
+4060d1; 1; 0; mulsd xmm2, xmm0
+4060d5; 1; 0; movq rcx, xmm2
+4060da; 1; 0; test r8b, r8b
+4060dd; 1; 0; cmovz rdi, rdi
+4060e1; 1; 0; cmovnz rdi, rcx
+4060e5; 0; 1; movsd xmm0, qword ptr [rip+0x20414b]
+4060f0; 0; 1; mov qword ptr [rsp-0x8], rdi
+4060f7; 1; 1; addsd xmm0, qword ptr [rsp-0x8]
+4060ff; 0; 1; movsd qword ptr [rax], xmm0
+402998; 0; 1; movsd xmm1, qword ptr [rsp+0x48]
+40299e; 1; 1; addsd xmm1, qword ptr [rsp+0xc0]
+4029b0; 1; 0; divsd xmm1, qword ptr [rsp+0x20]
+4029c0; 0; 1; movsd qword ptr [rsp+0x28], xmm1
+4029c6; 0; 1; movsd xmm1, qword ptr [rip+0x207852]
+4029ce; 0; 1; movsd xmm0, qword ptr [rip+0x20784a]
+4029d6; 1; 0; addsd xmm1, xmm5
+4029e0; 0; 1; movsd xmm0, qword ptr [r14]
+4029ee; 0; 1; movsd qword ptr [rsp+0x20], xmm1
+4029fc; 1; 1; subsd xmm0, qword ptr [rsp+0x10]
+402a02; 0; 1; movsd qword ptr [rsp+0x38], xmm0
+402a29; 0; 1; movsd xmm1, qword ptr [rsp+0x48]
+402a2f; 1; 1; addsd xmm1, qword ptr [rsp+0x90]
+402a41; 1; 0; divsd xmm1, qword ptr [rsp+0x20]
+402a4f; 0; 1; movsd xmm2, qword ptr [rip+0x2077c9]
+402a57; 0; 1; movsd xmm0, qword ptr [rip+0x2077c1]
+402a5f; 1; 0; addsd xmm2, xmm7
+402a63; 0; 1; movsd xmm0, qword ptr [rip+0x2077b5]
+402a6b; 0; 1; movsd qword ptr [rsp+0x18], xmm1
+402a78; 0; 1; movsd xmm0, qword ptr [rbp+rax*1]
+402a81; 1; 0; movapd xmm1, xmm0
+402a85; 0; 1; movsd xmm0, qword ptr [r12+rax*1]
+402a91; 1; 1; subsd xmm1, qword ptr [rsp+0x10]
+402a97; 1; 1; subsd xmm0, qword ptr [rsp+0x8]
+402a9d; 1; 0; mulsd xmm0, xmm1
+402aa1; 1; 0; addsd xmm2, xmm0
+402aa7; 1; 0; divsd xmm2, qword ptr [rsp+0x20]
+402ab2; 0; 1; movsd qword ptr [rsp+0x8], xmm2
+402abd; 0; 1; movsd xmm0, qword ptr [rip+0x20775b]
+402acf; 0; 1; movsd qword ptr [rax], xmm0
+402ad5; 0; 1; movsd xmm0, qword ptr [rip+0x207743]
+402add; 0; 1; movsd qword ptr [rax+0x28], xmm0
+402b85; 0; 1; mov rsi, qword ptr [rdx]
+402b88; 0; 1; mov qword ptr [rcx], rsi
+402bdb; 0; 1; movsd xmm7, qword ptr [rsp+0x28]
+402be1; 0; 1; movsd xmm2, qword ptr [rsp+0x18]
+402bfb; 0; 1; movsd qword ptr [rax], xmm7
+402c02; 0; 1; movsd xmm7, qword ptr [rsp+0x8]
+402c0b; 0; 1; movsd qword ptr [rax+0x28], xmm7
+402c17; 0; 1; movsd qword ptr [rax], xmm7
+402c22; 0; 1; movsd qword ptr [rax+0x28], xmm2
+40400a; 0; 1; movsd xmm0, qword ptr [rip+0x20620e]
+40401c; 0; 1; movsd qword ptr [rax], xmm0
+404022; 0; 1; movsd xmm0, qword ptr [rip+0x2061f6]
+40402a; 0; 1; movsd qword ptr [rax+0x28], xmm0
+4040d5; 0; 1; mov rsi, qword ptr [rdx]
+4040d8; 0; 1; mov qword ptr [rcx], rsi
+404175; 0; 1; movsd xmm1, qword ptr [rsi+rax*1]
+404182; 1; 0; mulsd xmm1, xmm4
+404186; 0; 1; movsd xmm0, qword ptr [rsi+rax*1]
+40418b; 1; 0; mulsd xmm0, xmm3
+40418f; 1; 0; addsd xmm0, xmm1
+404193; 1; 0; divsd xmm0, xmm2
+404197; 0; 1; movsd qword ptr [rcx+rax*1], xmm0
+4051c5; 0; 1; mov rdi, qword ptr [rdx]
+4051c8; 0; 1; mov qword ptr [rcx], rdi
+40430c; 0; 1; movsd xmm0, qword ptr [rip+0x205f0c]
+40431e; 0; 1; movsd qword ptr [rax], xmm0
+404324; 0; 1; movsd xmm0, qword ptr [rip+0x205ef4]
+40432c; 0; 1; movsd qword ptr [rax+0x28], xmm0
+4043d5; 0; 1; mov rsi, qword ptr [rdx]
+4043d8; 0; 1; mov qword ptr [rcx], rsi
+40443f; 0; 1; movsd xmm0, qword ptr [rdi+rax*1]
+40444c; 1; 1; subsd xmm0, qword ptr [rsi+rax*1]
+404451; 0; 1; movsd qword ptr [rcx+rax*1], xmm0
+404561; 0; 1; movsd xmm0, qword ptr [rip+0x205cb7]
+404573; 0; 1; movsd qword ptr [rax], xmm0
+404579; 0; 1; movsd xmm0, qword ptr [rip+0x205c9f]
+404581; 0; 1; movsd qword ptr [rax+0x28], xmm0
+404625; 0; 1; mov rsi, qword ptr [rdx]
+404628; 0; 1; mov qword ptr [rcx], rsi
+404785; 0; 1; mov rdi, qword ptr [rdx]
+404788; 0; 1; mov qword ptr [rcx], rdi
+40480f; 0; 1; movsd xmm0, qword ptr [rdx]
+404813; 0; 1; movsd xmm1, qword ptr [rdx+0x28]
+404818; 1; 1; mulsd xmm0, qword ptr [rax+0x28]
+40481d; 1; 1; mulsd xmm1, qword ptr [rax]
+404826; 1; 0; subsd xmm0, xmm1
+40482a; 0; 1; movsd xmm1, qword ptr [rcx+0x28]
+40482f; 1; 0; divsd xmm1, xmm0
+404833; 0; 1; movsd qword ptr [rax], xmm1
+40496d; 0; 1; mov rdi, qword ptr [rdx]
+404970; 0; 1; mov qword ptr [rcx], rdi
+4049ea; 0; 1; movsd xmm0, qword ptr [rip+0x20582e]
+4049fc; 1; 1; subsd xmm0, qword ptr [rcx+0x28]
+404a04; 0; 1; movsd xmm1, qword ptr [rdx]
+404a08; 0; 1; movsd xmm2, qword ptr [rdx+0x28]
+404a0d; 1; 1; mulsd xmm1, qword ptr [rax+0x28]
+404a12; 1; 1; mulsd xmm2, qword ptr [rax]
+404a1b; 1; 0; subsd xmm1, xmm2
+404a1f; 1; 0; divsd xmm0, xmm1
+404a23; 0; 1; movsd qword ptr [rax+0x28], xmm0
+404b5d; 0; 1; mov rdi, qword ptr [rdx]
+404b60; 0; 1; mov qword ptr [rcx], rdi
+404bda; 0; 1; movsd xmm0, qword ptr [rip+0x20563e]
+404bec; 1; 1; subsd xmm0, qword ptr [rcx]
+404bf3; 0; 1; movsd xmm1, qword ptr [rdx]
+404bf7; 0; 1; movsd xmm2, qword ptr [rdx+0x28]
+404bfc; 1; 1; mulsd xmm1, qword ptr [rax+0x28]
+404c01; 1; 1; mulsd xmm2, qword ptr [rax]
+404c0a; 1; 0; subsd xmm1, xmm2
+404c0e; 1; 0; divsd xmm0, xmm1
+404c12; 0; 1; movsd qword ptr [rax], xmm0
+404d4d; 0; 1; mov rdi, qword ptr [rdx]
+404d50; 0; 1; mov qword ptr [rcx], rdi
+404dd7; 0; 1; movsd xmm0, qword ptr [rdx]
+404ddb; 0; 1; movsd xmm1, qword ptr [rdx+0x28]
+404de0; 1; 1; mulsd xmm0, qword ptr [rax+0x28]
+404de5; 1; 1; mulsd xmm1, qword ptr [rax]
+404dee; 1; 0; subsd xmm0, xmm1
+404df2; 0; 1; movsd xmm1, qword ptr [rcx]
+404df6; 1; 0; divsd xmm1, xmm0
+404dfa; 0; 1; movsd qword ptr [rax+0x28], xmm1
+402d73; 0; 1; movsd xmm0, qword ptr [rip+0x2074a5]
+402d85; 0; 1; movsd qword ptr [rax], xmm0
+402d8b; 0; 1; movsd xmm0, qword ptr [rip+0x20748d]
+402d93; 0; 1; movsd qword ptr [rax+0x28], xmm0
+402e35; 0; 1; mov rsi, qword ptr [rdx]
+402e38; 0; 1; mov qword ptr [rcx], rsi
+402e95; 0; 1; movsd xmm0, qword ptr [rip+0x207383]
+402e9f; 1; 0; addsd xmm0, xmm1
+402ea7; 0; 1; movsd qword ptr [rax+rdx*1], xmm0
+402ec3; 0; 1; movsd xmm0, qword ptr [r9+rdx*1]
+402ed8; 1; 1; mulsd xmm0, qword ptr [r8+rcx*1]
+402ee6; 1; 1; addsd xmm0, qword ptr [rdi]
+402eea; 0; 1; movsd qword ptr [rdi], xmm0
+402fa3; 0; 1; movsd xmm3, qword ptr [rip+0x207275]
+402fb2; 0; 1; movsd xmm1, qword ptr [rdx+0x28]
+402fb7; 0; 1; movsd xmm0, qword ptr [rax]
+402fbb; 1; 0; movapd xmm2, xmm1
+402fbf; 1; 0; addsd xmm2, xmm0
+402fc3; 1; 0; mulsd xmm0, xmm1
+402fc7; 0; 1; movsd xmm1, qword ptr [rdx]
+402fcb; 1; 1; mulsd xmm1, qword ptr [rax+0x28]
+402fd7; 1; 0; subsd xmm3, xmm2
+402ff0; 0; 1; movsd qword ptr [rbp-0x168], xmm3
+402ff8; 1; 0; subsd xmm0, xmm1
+402ffc; 0; 1; movsd qword ptr [rbp-0x170], xmm0
+403009; 0; 1; movsd xmm1, qword ptr [rip+0x20720f]
+403026; 0; 1; movsd qword ptr [rcx], xmm1
+40302e; 0; 1; movsd xmm0, qword ptr [rbp-0x170]
+403038; 0; 1; movsd xmm1, qword ptr [rip+0x2071e0]
+403040; 0; 1; movsd qword ptr [rcx+0x28], xmm1
+403045; 1; 0; mulsd xmm0, qword ptr [rip+0x51fb]
+403058; 0; 1; movsd xmm5, qword ptr [rbp-0x168]
+403071; 0; 1; movsd qword ptr [rbp-0x160], xmm5
+40308f; 0; 1; movsd qword ptr [rbp-0x170], xmm0
+40309c; 0; 1; movsd xmm0, qword ptr [rbp-0x130]
+4030bb; 1; 1; subsd xmm0, qword ptr [rbp-0x170]
+4030cf; 0; 1; movsd qword ptr [rbp-0x100], xmm0
+40612b; 0; 1; mov rax, qword ptr [rsp+0x80]
+40613b; 0; 1; mov qword ptr [rdi], rax
+406146; 1; 1; mulsd xmm2, qword ptr [rdi]
+406162; 0; 1; movsd qword ptr [rsp+0x8], xmm2
+407f70; 0; 1; mov rdx, qword ptr [rip+0x2022c9]
+407f77; 1; 1; cvttsd2si rcx, qword ptr [rsi]
+407f7f; 1; 0; add rdx, rcx
+407f82; 0; 1; mov qword ptr [rdi], rdx
+406182; 0; 1; mov rdx, qword ptr [rip+0x20409f]
+40619d; 1; 0; add rax, rdx
+4061a0; 0; 1; mov rdx, qword ptr [rsp+0x40]
+4061a5; 1; 0; sar rdx, 0x1
+4061a8; 1; 0; sub rax, rdx
+4061ab; 0; 1; mov qword ptr [rsp+0x40], rax
+407a07; 0; 1; movsd xmm0, qword ptr [rip+0x202841]
+407a0f; 1; 1; cvtsi2sd xmm1, qword ptr [rsi]
+407a14; 1; 0; addsd xmm0, xmm1
+407a18; 0; 1; movsd qword ptr [rdi], xmm0
+4061b5; 0; 1; mov rax, qword ptr [rsp+0x10]
+4061ba; 0; 1; movsd xmm2, qword ptr [rsp+0x8]
+4061c0; 0; 1; movsd xmm0, qword ptr [rip+0x204070]
+4061c8; 1; 0; movapd xmm4, xmm2
+4061d4; 0; 1; mov qword ptr [rbx], rax
+4061dc; 0; 1; movsd xmm1, qword ptr [rbx]
+4061e0; 1; 0; addsd xmm0, xmm3
+4061e4; 1; 0; mulsd xmm4, xmm1
+4061fa; 1; 0; mulsd xmm4, xmm1
+406207; 1; 0; subsd xmm0, xmm4
+40620f; 1; 0; mulsd xmm0, xmm1
+406213; 0; 1; movsd xmm1, qword ptr [rip+0x20401d]
+406229; 1; 0; addsd xmm3, xmm1
+40622d; 1; 0; mulsd xmm2, xmm0
+406231; 1; 0; mulsd xmm2, xmm0
+406235; 1; 0; subsd xmm3, xmm2
+406239; 1; 0; mulsd xmm0, xmm3
+40623d; 0; 1; movsd qword ptr [rbx], xmm0
+406296; 0; 1; movsd xmm0, qword ptr [rip+0x203f9a]
+40629e; 1; 0; addsd xmm0, qword ptr [rip+0x21aa]
+4062a6; 1; 1; divsd xmm0, qword ptr [rsp+0x30]
+4062be; 0; 1; movsd qword ptr [rbx], xmm0
+4030e2; 0; 1; movsd xmm0, qword ptr [rip+0x207136]
+4030fd; 1; 1; subsd xmm0, qword ptr [rbp-0x168]
+403105; 1; 1; addsd xmm0, qword ptr [rbp-0xd0]
+40310d; 1; 0; mulsd xmm0, qword ptr [rip+0x513b]
+403115; 0; 1; movsd qword ptr [r14], xmm0
+403140; 0; 1; movsd xmm0, qword ptr [rbp-0xa0]
+403156; 1; 1; subsd xmm0, qword ptr [rbp-0x170]
+403164; 0; 1; movsd qword ptr [rbp-0x70], xmm0
+403171; 0; 1; movsd xmm0, qword ptr [rip+0x2070a7]
+40318a; 1; 1; subsd xmm0, qword ptr [rbp-0x168]
+403195; 1; 1; subsd xmm0, qword ptr [rbp-0x40]
+40319a; 1; 0; mulsd xmm0, qword ptr [rip+0x50ae]
+4031a2; 0; 1; movsd qword ptr [r14+0x28], xmm0
+403216; 0; 1; movsd xmm0, qword ptr [rip+0x207002]
+403233; 0; 1; movsd qword ptr [rcx], xmm0
+40323d; 0; 1; movsd xmm0, qword ptr [rip+0x206fdb]
+403245; 0; 1; movsd qword ptr [rcx+0x28], xmm0
+40327d; 0; 1; movsd xmm2, qword ptr [rbp+0x10]
+403292; 0; 1; movsd qword ptr [rbp-0x208], xmm2
+40329d; 0; 1; movsd xmm0, qword ptr [rax]
+4032b3; 1; 0; subsd xmm0, xmm2
+4032bd; 0; 1; movsd qword ptr [rbp-0x1d0], xmm0
+4032d0; 0; 1; movsd xmm0, qword ptr [rbp-0x200]
+4032ef; 1; 1; addsd xmm0, qword ptr [rbp-0x1a0]
+403303; 0; 1; movsd qword ptr [rbp-0x170], xmm0
+40332d; 0; 1; movsd xmm0, qword ptr [rdx+0x28]
+403335; 1; 1; divsd xmm0, qword ptr [rbp-0x140]
+40333d; 0; 1; movsd qword ptr [r14], xmm0
+403373; 0; 1; movsd xmm0, qword ptr [rax]
+403389; 1; 1; subsd xmm0, qword ptr [rbp-0x208]
+403397; 0; 1; movsd qword ptr [rbp-0xe0], xmm0
+4033aa; 0; 1; movsd xmm0, qword ptr [rbp-0xb0]
+4033c0; 1; 1; addsd xmm0, qword ptr [rbp-0x110]
+4033ce; 0; 1; movsd qword ptr [rbp-0x80], xmm0
+40614e; 0; 1; mov rax, qword ptr [rsp+0x90]
+406156; 0; 1; mov qword ptr [rdi+0x10], rax
+4033df; 0; 1; movsd xmm0, qword ptr [rip+0x206e39]
+4033fb; 0; 1; movsd xmm1, qword ptr [rax]
+403402; 1; 1; subsd xmm1, qword ptr [rbp-0x208]
+40340a; 1; 0; subsd xmm0, xmm1
+40340e; 1; 1; divsd xmm0, qword ptr [rbp-0x50]
+403413; 0; 1; movsd qword ptr [r14+0x28], xmm0
+401c3b; 0; 1; mov rdx, qword ptr [rax]
+401c3e; 0; 1; mov qword ptr [rip+0x21049b], rdx
+401c71; 0; 1; mov rdx, qword ptr [rax+0x28]
+401c75; 0; 1; mov qword ptr [rip+0x210424], rdx
+403450; 0; 1; movsd xmm1, qword ptr [rip+0x20ec88]
+40345a; 0; 1; movsd xmm2, qword ptr [rip+0x20ec3e]
+403468; 0; 1; movsd xmm3, qword ptr [rax+0x6353a0]
+403474; 0; 1; movsd xmm0, qword ptr [rax+0x6314f8]
+40347c; 1; 0; mulsd xmm3, xmm1
+403480; 1; 0; mulsd xmm0, xmm2
+403484; 1; 0; addsd xmm0, xmm3
+403488; 0; 1; movsd qword ptr [rax+0x60e1f8], xmm0
+4034a0; 0; 1; movsd xmm3, qword ptr [rax+0x62d6a0]
+4034ac; 0; 1; movsd xmm0, qword ptr [rax+0x6297f8]
+4034b4; 1; 0; mulsd xmm3, xmm1
+4034b8; 1; 0; mulsd xmm0, xmm2
+4034bc; 1; 0; addsd xmm0, xmm3
+4034c0; 0; 1; movsd qword ptr [rax+0x60a378], xmm0
+40350c; 0; 1; movsd xmm0, qword ptr [rip+0x206d0c]
+403514; 1; 0; addsd xmm0, xmm5
+403520; 1; 1; addsd xmm0, qword ptr [rax]
+403530; 1; 0; divsd xmm0, qword ptr [rip+0x4d20]
+40353c; 0; 1; movsd xmm1, qword ptr [rip+0x206cdc]
+403544; 1; 0; addsd xmm1, xmm6
+403548; 0; 1; movsd qword ptr [rsp+0x10], xmm0
+40354e; 0; 1; movsd xmm0, qword ptr [rip+0x206cca]
+403560; 0; 1; movsd xmm0, qword ptr [rbx]
+40356d; 0; 1; movsd qword ptr [rsp+0x10], xmm1
+403577; 1; 1; subsd xmm0, qword ptr [rsp+0x18]
+40357d; 0; 1; movsd qword ptr [rsp+0xe8], xmm0
+4035b6; 0; 1; movsd xmm1, qword ptr [rsp+0x38]
+4035bc; 1; 1; addsd xmm1, qword ptr [rsp+0xb0]
+4035d2; 1; 0; divsd xmm1, qword ptr [rip+0x4c7e]
+4035e6; 0; 1; movsd xmm0, qword ptr [rip+0x206c32]
+4035ee; 1; 0; addsd xmm0, xmm7
+4035f2; 0; 1; movsd qword ptr [rsp+0x18], xmm1
+403600; 1; 1; addsd xmm0, qword ptr [rax]
+403610; 1; 0; divsd xmm0, qword ptr [rip+0x4c40]
+40361c; 0; 1; movsd xmm1, qword ptr [rip+0x206bfc]
+403624; 1; 0; addsd xmm1, xmm5
+403628; 0; 1; movsd qword ptr [rsp+0x10], xmm0
+40362e; 0; 1; movsd xmm0, qword ptr [rip+0x206bea]
+403640; 0; 1; movsd xmm0, qword ptr [rbx]
+40364d; 0; 1; movsd qword ptr [rsp+0x10], xmm1
+403657; 1; 1; subsd xmm0, qword ptr [rsp+0x18]
+40365d; 0; 1; movsd qword ptr [rsp+0xb8], xmm0
+403696; 0; 1; movsd xmm1, qword ptr [rsp+0x38]
+40369c; 1; 1; addsd xmm1, qword ptr [rsp+0x110]
+4036b2; 1; 0; divsd xmm1, qword ptr [rip+0x4b9e]
+4036c6; 0; 1; movsd xmm2, qword ptr [rip+0x206b52]
+4036ce; 1; 0; addsd xmm2, qword ptr [rip+0x4b92]
+4036d6; 1; 0; mulsd xmm1, xmm0
+4036da; 1; 1; mulsd xmm0, qword ptr [rsp+0x20]
+4036e0; 1; 0; addsd xmm1, xmm0
+4036e4; 1; 0; divsd xmm1, xmm2
+4036e8; 0; 1; movsd qword ptr [rsp+0x28], xmm1
+40616c; 0; 1; mov rax, qword ptr [rsp+0xa0]
+406174; 0; 1; mov qword ptr [rdi+0x20], rax
+4061ec; 0; 1; mov rax, qword ptr [rsp+0x20]
+4061f1; 0; 1; mov qword ptr [rbx+0x10], rax
+406202; 0; 1; mov rax, qword ptr [rsp+0x30]
+40620b; 0; 1; mov qword ptr [rbx+0x20], rax
+40370f; 0; 1; movsd xmm0, qword ptr [rip+0x20e9c9]
+403717; 1; 1; divsd xmm0, qword ptr [rsp+0x80]
+403740; 0; 1; movsd qword ptr [rip+0x20e998], xmm0
+40374d; 0; 1; movsd xmm0, qword ptr [rip+0x20e94b]
+403755; 1; 1; divsd xmm0, qword ptr [rsp+0xe0]
+403773; 0; 1; movsd qword ptr [rip+0x20e925], xmm0
+401cad; 0; 1; mov rcx, qword ptr [rip+0x20855c]
+401cb4; 0; 1; movsd xmm1, qword ptr [rip+0x210424]
+401cbc; 0; 1; movsd xmm2, qword ptr [rip+0x2103dc]
+401cc4; 0; 1; mov rdx, qword ptr [rip+0x208545]
+401ccb; 0; 1; mov rax, qword ptr [rip+0x208546]
+401cd2; 0; 1; mov rax, qword ptr [rip+0x208537]
+401cdb; 1; 0; mov edi, ecx
+401ce0; 0; 1; movsd xmm0, qword ptr [rax+0x6353a0]
+401cea; 0; 1; mov rsi, qword ptr [rip+0x208527]
+401cf5; 1; 1; subsd xmm0, qword ptr [rbp-0x180]
+401cfd; 1; 0; movapd xmm3, xmm0
+401d01; 0; 1; movsd xmm0, qword ptr [rax+0x631520]
+401d09; 1; 0; mulsd xmm3, xmm1
+401d0d; 1; 1; subsd xmm0, qword ptr [rbp-0x178]
+401d15; 1; 0; mulsd xmm0, xmm2
+401d19; 1; 0; addsd xmm0, xmm3
+401d1d; 1; 0; ucomisd xmm0, xmm6
+401d21; 0; 1; movsd qword ptr [rax+0x60e220], xmm0
+401d29; 1; 0; setnb cl
+401d2c; 1; 0; add rcx, rsi
+401d2f; 1; 0; lea ecx, ptr [rdi+0x1]
+401d32; 1; 0; setnz sil
+401d36; 1; 0; test sil, sil
+401d39; 1; 0; cmovz ecx, edi
+401d3c; 1; 0; cmovnz ecx, ecx
+401d3f; 0; 1; mov rdi, qword ptr [rip+0x2084ca]
+401d4a; 1; 0; add edi, ecx
+401d60; 0; 1; movsd xmm0, qword ptr [rax+0x62d6a0]
+401d6a; 0; 1; mov rsi, qword ptr [rip+0x2084a7]
+401d75; 1; 1; subsd xmm0, qword ptr [rbp-0x180]
+401d7d; 1; 0; movapd xmm3, xmm0
+401d81; 0; 1; movsd xmm0, qword ptr [rax+0x629820]
+401d89; 1; 0; mulsd xmm3, xmm1
+401d8d; 1; 1; subsd xmm0, qword ptr [rbp-0x178]
+401d95; 1; 0; mulsd xmm0, xmm2
+401d99; 1; 0; addsd xmm0, xmm3
+401d9d; 1; 0; ucomisd xmm0, xmm5
+401da1; 0; 1; movsd qword ptr [rax+0x60a3a0], xmm0
+401da9; 1; 0; setnb cl
+401dac; 1; 0; add rcx, rsi
+401daf; 1; 0; lea esi, ptr [rdx+0x1]
+401db2; 1; 0; setnz cl
+401db5; 1; 0; test cl, cl
+401db7; 1; 0; cmovz edx, edx
+401dba; 1; 0; cmovnz edx, esi
+401dbd; 0; 1; mov rsi, qword ptr [rip+0x20844c]
+401dc8; 1; 0; add edx, esi
+401dd2; 0; 1; mov rcx, qword ptr [rip+0x20843f]
+401dd9; 1; 0; cmp edi, edx
+401ddb; 0; 1; mov rsi, qword ptr [rip+0x20842e]
+401de2; 1; 0; setl dl
+401de5; 0; 1; mov rax, qword ptr [rip+0x208424]
+401dec; 1; 0; movzx edx, dl
+401def; 1; 0; add rdx, rcx
+401df2; 1; 0; lea edx, ptr [rsi+0x1]
+401df5; 1; 0; setnz cl
+401df8; 1; 0; add eax, 0x2
+401dfb; 1; 0; test cl, cl
+401dfd; 1; 0; cmovz edx, edx
+401e00; 1; 0; cmovnz edx, eax
+401e03; 0; 1; mov rax, qword ptr [rip+0x208406]
+401e0c; 1; 0; add eax, edx
+401e0e; 0; 1; mov rdx, qword ptr [rip+0x208403]
+401e15; 1; 0; cmp eax, 0x1
+401e18; 1; 0; setz sil
+401e1e; 1; 0; cmp eax, 0x2
+401e21; 1; 0; setz dil
+401e30; 0; 1; movsd xmm0, qword ptr [r9+0x6259a0]
+401e3b; 0; 1; mov rax, qword ptr [rip+0x2083d6]
+401e46; 0; 1; mov rcx, qword ptr [rip+0x2083cb]
+401e4d; 1; 1; subsd xmm0, qword ptr [rbp-0x180]
+401e55; 1; 0; movapd xmm3, xmm0
+401e59; 0; 1; movsd xmm0, qword ptr [r9+0x621b20]
+401e62; 1; 0; mulsd xmm3, xmm1
+401e66; 1; 1; subsd xmm0, qword ptr [rbp-0x178]
+401e6e; 1; 0; mulsd xmm0, xmm2
+401e72; 1; 0; addsd xmm0, xmm3
+401e76; 1; 0; ucomisd xmm4, xmm0
+401e7a; 1; 0; setnbe dl
+401e7d; 1; 0; add rdx, rcx
+401e80; 1; 0; setnz dl
+401e83; 1; 0; add rax, rdi
+401e86; 1; 0; setnz cl
+401e89; 1; 0; mov eax, edx
+401e8b; 1; 0; mov edx, ecx
+401e8f; 0; 1; mov r8, qword ptr [rip+0x208382]
+401e96; 0; 1; mov r10, qword ptr [rip+0x20837b]
+401e9d; 1; 0; ucomisd xmm0, xmm4
+401ea1; 1; 0; setnb cl
+401ea4; 1; 0; add rcx, r10
+401ea7; 1; 0; setnz cl
+401eaa; 1; 0; add r8, rsi
+401ead; 1; 0; setnz r8b
+401eb1; 1; 0; mov r10d, ecx
+401eb4; 1; 0; mov ecx, r8d
+401eb7; 1; 0; and edx, eax
+401eb9; 1; 0; and ecx, r10d
+401ebc; 1; 0; mov eax, edx
+401ebe; 0; 1; mov r8, qword ptr [rip+0x20834b]
+401ec5; 0; 1; mov rdx, qword ptr [rip+0x208344]
+401ecc; 1; 0; or eax, ecx
+401ece; 1; 0; add edx, 0x1
+401ed1; 1; 0; lea ecx, ptr [r8+0x2]
+401ed5; 1; 0; test al, al
+401ed7; 1; 0; cmovz eax, ecx
+401eda; 1; 0; cmovnz eax, edx
+401edd; 0; 1; mov rdx, qword ptr [rip+0x20832c]
+401ee8; 1; 0; add eax, edx
+401eea; 0; 1; mov dword ptr [r9+0x6120f8], eax
+401f08; 0; 1; movsd xmm0, qword ptr [r9+0x61dca0]
+401f13; 0; 1; mov rax, qword ptr [rip+0x2082fe]
+401f1e; 0; 1; mov rcx, qword ptr [rip+0x2082f3]
+401f25; 1; 1; subsd xmm0, qword ptr [rbp-0x180]
+401f2d; 1; 0; movapd xmm3, xmm0
+401f31; 0; 1; movsd xmm0, qword ptr [r9+0x619e20]
+401f3a; 1; 0; mulsd xmm3, xmm1
+401f3e; 1; 1; subsd xmm0, qword ptr [rbp-0x178]
+401f46; 1; 0; mulsd xmm0, xmm2
+401f4a; 1; 0; addsd xmm0, xmm3
+401f4e; 1; 0; ucomisd xmm4, xmm0
+401f52; 1; 0; setnbe dl
+401f55; 1; 0; add rdx, rcx
+401f58; 1; 0; setnz dl
+401f5b; 1; 0; add rax, rdi
+401f5e; 1; 0; setnz cl
+401f61; 1; 0; mov eax, edx
+401f63; 1; 0; mov edx, ecx
+401f67; 0; 1; mov r8, qword ptr [rip+0x2082aa]
+401f6e; 0; 1; mov r10, qword ptr [rip+0x2082a3]
+401f75; 1; 0; ucomisd xmm0, xmm4
+401f79; 1; 0; setnb cl
+401f7c; 1; 0; add rcx, r10
+401f7f; 1; 0; setnz cl
+401f82; 1; 0; add r8, rsi
+401f85; 1; 0; setnz r8b
+401f89; 1; 0; mov r10d, ecx
+401f8c; 1; 0; mov ecx, r8d
+401f8f; 1; 0; and edx, eax
+401f91; 1; 0; and ecx, r10d
+401f94; 1; 0; mov eax, edx
+401f96; 0; 1; mov r8, qword ptr [rip+0x208273]
+401f9d; 0; 1; mov rdx, qword ptr [rip+0x20826c]
+401fa4; 1; 0; or eax, ecx
+401fa6; 1; 0; add edx, 0x1
+401fa9; 1; 0; lea ecx, ptr [r8+0x2]
+401fad; 1; 0; test al, al
+401faf; 1; 0; cmovz eax, ecx
+401fb2; 1; 0; cmovnz eax, edx
+401fb5; 0; 1; mov rdx, qword ptr [rip+0x208254]
+401fc0; 1; 0; add eax, edx
+401fc2; 0; 1; mov dword ptr [r9+0x615f50], eax

@@ -1,0 +1,23 @@
+Benchmarks,Final Ticks
+gradient-descent,1648138980800
+rad-to-degree,1137246576800
+nonlinear-nn,931966722800
+mnist-cnn,437311767600
+parrando,665145760400
+bubble-sort,361908936800
+distinctness,23959880000
+edit-distance,339201373200
+eulers-number-approx,841270134800
+flood-fill,2263969600
+fft-int,539506391200
+kadane,17506380800
+kepler-calc,2657729600
+lda,11769000800
+mersenne,206947015600
+minspan,61433100800
+nr-solver,139447110800
+shortest-path,20106174800
+string-search,65155688000
+tea-cipher,3819871600
+triangle-count,32432334800
+lcl-billing,3129281600

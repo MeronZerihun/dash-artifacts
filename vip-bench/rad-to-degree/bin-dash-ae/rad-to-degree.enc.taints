@@ -1,0 +1,14 @@
+401964; 0; 1; movsd xmm1, qword ptr [rip+0x20284c]
+401976; 0; 1; movsd xmm0, qword ptr [rip+0x20283a]
+401983; 1; 0; addsd xmm1, qword ptr [rsp]
+401988; 1; 0; addsd xmm0, qword ptr [rip+0xfa0]
+401990; 1; 0; mulsd xmm0, xmm1
+401994; 1; 0; movapd xmm2, xmm0
+401998; 0; 1; movsd xmm0, qword ptr [rip+0x202818]
+4019a0; 1; 0; divsd xmm2, qword ptr [rip+0xf80]
+4019a8; 1; 0; addsd xmm0, qword ptr [rip+0xf78]
+4019b8; 1; 0; mulsd xmm0, xmm2
+4019c0; 0; 1; movsd qword ptr [rsp+0x18], xmm2
+4019c6; 1; 0; movapd xmm4, xmm0
+4019d0; 1; 0; divsd xmm4, qword ptr [rip+0xf58]
+4019d8; 0; 1; movsd qword ptr [rsp+0x10], xmm4

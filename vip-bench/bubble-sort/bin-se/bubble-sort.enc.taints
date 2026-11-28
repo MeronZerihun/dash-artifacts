@@ -1,0 +1,27 @@
+401620; 0; 1; mov rdx, qword ptr [rip+0x202b59]
+40162b; 0; 1; mov dword ptr [rax-0x10], edx
+401638; 0; 1; mov rdx, qword ptr [rip+0x202b41]
+40163f; 1; 0; add edx, dword ptr [rsp+rax*1]
+401642; 0; 1; mov dword ptr [rsp+rax*4+0x400], edx
+401930; 0; 1; mov edx, dword ptr [rdi]
+401944; 0; 1; mov r8, qword ptr [rip+0x20283d]
+401957; 0; 1; mov esi, dword ptr [rax]
+401959; 1; 0; cmp esi, edx
+40195b; 1; 0; setl cl
+40195e; 1; 0; add rcx, r8
+401961; 1; 0; setnz cl
+401964; 1; 0; test cl, cl
+401966; 1; 0; cmovz esi, edx
+401969; 1; 0; cmovnz esi, esi
+40196c; 0; 1; mov r8, qword ptr [rip+0x20280d]
+401973; 1; 0; add esi, r8d
+401976; 0; 1; mov dword ptr [r10], esi
+401979; 0; 1; mov esi, dword ptr [rax]
+40197b; 1; 0; test cl, cl
+40197d; 1; 0; cmovz edx, esi
+401980; 1; 0; cmovnz edx, edx
+401983; 0; 1; mov rcx, qword ptr [rip+0x2027f6]
+40198e; 1; 0; add edx, ecx
+401993; 0; 1; mov dword ptr [rax], edx
+401889; 0; 1; mov esi, dword ptr [rbx]
+4018b0; 0; 1; mov esi, dword ptr [rax]

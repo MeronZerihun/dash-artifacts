@@ -1,0 +1,16 @@
+# Low Carbon London data: downloaded by scripts/fetch_data.sh, never committed
+lcl_dtou_2013.csv
+lcl-data/
+data-manifest.txt
+tariffs.xlsx
+
+# gem5 instruction traces (hundreds of MB each); stats.txt and the program
+# output next to them are kept
+debug.out
+
+# Build and validation scratch
+bin/
+.validation/
+.prepare-check.log
+FOO
+__pycache__/

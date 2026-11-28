@@ -1,0 +1,53 @@
+400bdc; 0; 1; mov rdx, qword ptr [rip+0x2084e5]
+400be3; 0; 1; mov byte ptr [rax], dl
+400c20; 0; 1; mov rdx, qword ptr [rip+0x2084a1]
+400c2b; 1; 0; add dl, byte ptr [rsi+rax*1]
+400c32; 0; 1; mov byte ptr [rcx-0x10], dl
+400cdd; 0; 1; mov rdx, qword ptr [rip+0x2083e4]
+400ce4; 0; 1; mov byte ptr [rax], dl
+400d1b; 0; 1; mov rdx, qword ptr [rip+0x2083a6]
+400d26; 1; 0; add dl, byte ptr [rsi+rax*1]
+400d2d; 0; 1; mov byte ptr [rcx-0x10], dl
+400d50; 0; 1; mov rcx, qword ptr [rip+0x208379]
+400d57; 1; 0; test rcx, rcx
+400d5a; 1; 1; setnz byte ptr [rdx]
+400d80; 0; 1; mov rcx, qword ptr [rip+0x208349]
+400d87; 1; 0; test rcx, rcx
+400d8a; 1; 1; setnz byte ptr [rdx]
+400e15; 0; 1; mov rsi, qword ptr [rdx]
+400e18; 0; 1; mov qword ptr [rcx], rsi
+400ea5; 0; 1; mov rsi, qword ptr [rdx]
+400ea8; 0; 1; mov qword ptr [rcx], rsi
+4073a0; 0; 1; mov rax, qword ptr [rip+0x201d29]
+4073a7; 1; 0; cmp rax, 0xffffffffffffffff
+4073ab; 1; 0; setnz sil
+4073c0; 0; 1; movzx r9d, byte ptr [r14+rax*1]
+4073c5; 0; 1; mov r15, qword ptr [rip+0x201d04]
+4073cc; 1; 0; movzx esi, sil
+4073d0; 1; 1; cmp byte ptr [r10+rax*1], r9b
+4073d4; 1; 0; setnz r9b
+4073d8; 1; 0; movzx r9d, r9b
+4073dc; 1; 0; add r9, r15
+4073df; 1; 0; setnz r9b
+4073e3; 1; 0; test r9b, r9b
+4073e6; 1; 0; cmovz si, si
+4073ea; 1; 0; cmovnz si, bx
+4073ee; 0; 1; mov r9, qword ptr [rip+0x201cdb]
+4073f5; 1; 0; test si, si
+4073f8; 1; 0; setnz sil
+4073fc; 1; 0; movzx esi, sil
+407400; 1; 0; add rsi, r9
+407403; 1; 0; setnz sil
+407410; 0; 1; mov rax, qword ptr [rip+0x201cb9]
+407417; 1; 0; test rax, rax
+40741a; 1; 0; setnz al
+40741d; 1; 0; movzx eax, al
+407420; 1; 0; test sil, sil
+407423; 1; 0; cmovz si, ax
+407427; 1; 0; cmovnz si, r13w
+40742c; 0; 1; mov r9, qword ptr [rip+0x201c9d]
+407435; 1; 0; test si, si
+407438; 1; 0; setnz al
+40743b; 1; 0; add rax, r9
+40743e; 1; 1; setnz byte ptr [r8+rbp*1]
+400f3d; 0; 1; movzx eax, byte ptr [r13]

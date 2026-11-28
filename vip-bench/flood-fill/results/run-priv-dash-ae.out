@@ -1,0 +1,12 @@
+gem5 Simulator System.  http://gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 compiled Nov  5 2026 20:58:56
+gem5 started Nov  5 2026 21:18:59
+gem5 executing on 4e637f38a7ae, pid 3420385
+command line: /root/dash/priv-gem5/build/X86/gem5.opt --debug-flags=ExecEnable --debug-file=debug.out --stats-file=stats.txt /root/dash/priv-gem5/configs/priv/vip-bench/flood-fill-enc.py 10
+
+Encrypted latency: 10
+Global frequency set at 1000000000000 ticks per second
+Beginning simulation!
+Exiting @ tick %i because %s 2493789200 exiting with last active thread context

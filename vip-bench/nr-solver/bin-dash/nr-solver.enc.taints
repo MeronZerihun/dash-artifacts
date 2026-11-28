@@ -1,0 +1,58 @@
+401540; 0; 1; movsd xmm0, qword ptr [rip+0x202df8]
+401548; 0; 1; mov rax, qword ptr [rip+0x202de9]
+401554; 1; 0; test rax, rax
+401557; 1; 1; setnz byte ptr [rsp+0x30]
+40184d; 0; 1; movsd xmm0, qword ptr [rip+0x202aeb]
+401855; 0; 1; mov rax, qword ptr [rip+0x202adc]
+40185c; 1; 0; addsd xmm0, qword ptr [rip+0xe0c]
+401864; 1; 0; test rax, rax
+401867; 1; 1; setnz byte ptr [rsi]
+40186c; 0; 1; movsd qword ptr [rdi], xmm0
+401888; 0; 1; movsd qword ptr [rsp+0x10], xmm0
+401780; 0; 1; movsd xmm0, qword ptr [rsp+0x8]
+401789; 1; 0; mulsd xmm0, xmm0
+40178d; 1; 0; subsd xmm0, qword ptr [rip+0x202bdb]
+401795; 0; 1; movsd qword ptr [rdi], xmm0
+4018ae; 0; 1; movsd xmm2, qword ptr [rsp+0x50]
+4018b8; 0; 1; movsd xmm1, qword ptr [rip+0x202a80]
+4018c0; 0; 1; mov rdx, qword ptr [rip+0x202a71]
+4018c7; 1; 0; ucomisd xmm4, xmm2
+4018cb; 1; 0; subsd xmm1, xmm2
+4018cf; 1; 0; movq rsi, xmm2
+4018d4; 1; 0; setnbe al
+4018d7; 1; 0; add rax, rdx
+4018da; 1; 0; movq rcx, xmm1
+4018df; 1; 0; setnz al
+4018e2; 1; 0; test al, al
+4018e4; 1; 0; cmovz rax, rsi
+4018e8; 1; 0; cmovnz rax, rcx
+4018ec; 0; 1; movsd xmm1, qword ptr [rip+0x202a4c]
+4018f4; 0; 1; mov qword ptr [rsp+0x10], rax
+401901; 1; 1; addsd xmm1, qword ptr [rsp+0x10]
+401907; 0; 1; mov rdx, qword ptr [rip+0x202a2a]
+40190e; 1; 0; ucomisd xmm6, xmm1
+401912; 1; 0; setnb al
+401915; 1; 0; add rax, rdx
+401918; 1; 1; setnz byte ptr [rbp]
+4017a0; 0; 1; movsd xmm0, qword ptr [rsp+0x8]
+4017a9; 1; 0; addsd xmm0, xmm0
+4017ad; 0; 1; movsd qword ptr [rdi], xmm0
+401952; 0; 1; movsd xmm1, qword ptr [rsp+0xb0]
+40195b; 0; 1; movzx eax, byte ptr [rbp]
+40195f; 0; 1; movsd xmm0, qword ptr [rsp+0x40]
+401965; 1; 1; divsd xmm1, qword ptr [rsp+0x80]
+40196e; 1; 0; movapd xmm3, xmm0
+401972; 1; 0; movq rcx, xmm0
+401977; 1; 0; subsd xmm3, xmm1
+40197b; 1; 0; movq rdx, xmm3
+401980; 1; 0; test al, al
+401982; 1; 0; cmovz rax, rdx
+401986; 1; 0; cmovnz rax, rcx
+40198a; 0; 1; movsd xmm0, qword ptr [rip+0x2029ae]
+401992; 0; 1; mov qword ptr [rsp+0x38], rax
+40199b; 1; 1; addsd xmm0, qword ptr [rsp+0x38]
+4019a8; 0; 1; movsd qword ptr [rbx], xmm0
+401591; 0; 1; movzx edx, byte ptr [rsp+0x30]
+4015c8; 1; 0; sbb edx, edx
+4015ce; 1; 0; and edx, 0xfffffff2
+4015d1; 1; 0; add edx, 0x74
