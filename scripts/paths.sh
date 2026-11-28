@@ -1,8 +1,8 @@
 # Directory setup. Two layouts are supported, detected automatically:
 #  - development: ~/dash/{dash-experiments-scripts, priv-gem5 (one git branch per model), native-gem5, vip-bench,
 #                 encrypted-datatype-taint-tracking}
-#  - artifact:    <root>/{scripts, vip-bench, taint-tool, case-study}, with dash-gem5/ next to <root>
-#                 (dash-gem5/setup-model.sh makes one source tree per model under dash-gem5/trees/)
+#  - artifact:    <root>/{scripts, vip-bench, taint-tool, case-study}, with the dash-gem5-models clone next to <root>
+#                 (as dash-gem5-models/ or dash-gem5/; its setup-model.sh makes one source tree per model under trees/)
 # Scripts that are copied into benchmark directories find this file through DASH_SCRIPTS.
 SCRIPTS=${DASH_SCRIPTS:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}
 export DASH_SCRIPTS=$SCRIPTS
@@ -14,7 +14,11 @@ if [ -d "$HOME_DIR/priv-gem5" ]; then
   CLEAN_GEM5_DIR=$HOME_DIR/native-gem5
   PIN_DIR=$HOME_DIR/encrypted-datatype-taint-tracking
 else
-  export DASH_GEM5=${DASH_GEM5:-$(dirname "$HOME_DIR")/dash-gem5}
+  if [ -z "${DASH_GEM5:-}" ]; then
+    DASH_GEM5=$(dirname "$HOME_DIR")/dash-gem5-models
+    [ -d "$DASH_GEM5" ] || DASH_GEM5=$(dirname "$HOME_DIR")/dash-gem5
+  fi
+  export DASH_GEM5
   GEM5_DIR=$DASH_GEM5/trees/dash
   CLEAN_GEM5_DIR=$DASH_GEM5/trees/native
   PIN_DIR=$HOME_DIR/taint-tool

@@ -14,11 +14,11 @@ dash-artifacts/
                   the disclosure attacks (§7.2, Table 2), and mutation testing (§7.2)
 ```
 
-The gem5 timing models are in a second repository, `dash-gem5`. Clone both next to each other:
+The gem5 timing models are in a second repository, `dash-gem5-models`. Clone both next to each other:
 
 ```text
-~/dash-artifacts/   this repository
-~/dash-gem5/        gem5 models (or set DASH_GEM5 to its path)
+~/dash-artifacts/     this repository
+~/dash-gem5-models/   gem5 models (or set DASH_GEM5 to its path)
 ```
 
 ## Setup (Ubuntu 18.04, as root)
@@ -30,12 +30,12 @@ wget https://bootstrap.pypa.io/pip/2.7/get-pip.py && python get-pip.py
 pip install six        # fixes the gem5 build error "Module six not found"
 
 # Sanity check: build one model
-~/dash-gem5/setup-model.sh dash --build
+~/dash-gem5-models/setup-model.sh dash --build
 ```
 More on gem5 dependencies: <https://old.gem5.org/Dependencies.html>.
 
 ## Performance evaluation (§7.3, §7.4, Figure 6)
-`scripts/run-all.sh <experiment>` builds the gem5 model (in its own tree under `~/dash-gem5/trees/`), builds the
+`scripts/run-all.sh <experiment>` builds the gem5 model (in its own tree under `~/dash-gem5-models/trees/`), builds the
 benchmarks, generates the instruction tags and starts one gem5 run per workload. All results come from the timing
 models, so the host hardware does not change them. A full run takes several hours.
 
