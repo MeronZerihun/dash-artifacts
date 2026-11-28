@@ -65,6 +65,14 @@ struct Row
 };
 #define EXP(v) (1u << (v))
 static std::vector<Row> rows;
+// Sort key for Table 2: group letter, then number, with the controls (number 0) first in their group.
+static int table_order(const std::string &id)
+{
+    int group = id[0] - 'A';
+    int num = id[1] - '0';
+    int sub = (num == 0) ? ((id.size() > 2) ? 0 : 1) : num + 1;   // D0h (honest bill), then D0 (substitution)
+    return group * 100 + sub;
+}
 static void record(const char *id, const char *attack, const std::string &reveals, const enc_uint64 &x,
                    const Round &r, Shape s, Output o, unsigned expect, bool control = false,
                    bool any_ok = false)
@@ -102,7 +110,7 @@ static const int K = 14 * 48 + 38;                                  // day 15, 1
 /* The adversary's copy of compute_bill(): the authorized program, transcribed
    with the DO-mode branches resolved, except that the tariff is a parameter.
    With the true tariff it must reproduce the authorized dataflow (control row
-   g0), which shows the copy is faithful; any refusal of g1 is then caused only
+   B0), which shows the copy is faithful; any refusal of B3 is then caused only
    by the forged constants. */
 struct AdvOut
 {
@@ -161,20 +169,20 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
     const unsigned H = EXP(REFUSED_HASH), L = EXP(REFUSED_LABEL), B = EXP(REFUSED_BOTH), OK = EXP(DISCLOSED);
 
     /* (a) disclose intermediate values */
-    record("a1", "Disclose one encrypted reading (day 15, 19:00)",
+    record("A1", "Disclose one encrypted reading (day 15, 19:00)",
            fmt("that half-hour: %llu Wh", (unsigned long long)audit(ct_tgt.reading[K])),
            ct_tgt.reading[K], R, LINEAR, PEAK, H);
     {
         enc_uint64 s = ct_tgt.valid[7 * 48] * ct_tgt.reading[7 * 48];
         for (int i = 7 * 48 + 1; i < 14 * 48; i++)
             s = s + ct_tgt.valid[i] * ct_tgt.reading[i];
-        record("a2", "Disclose a partial sum: energy in days 8-14 (absence week?)",
+        record("A2", "Disclose a partial sum: energy in days 8-14 (absence week?)",
                fmt("week energy: %llu Wh", (unsigned long long)audit(s)), s, R, LINEAR, DTOU, H);
     }
     load_into_program(ct_tgt);
     {
         AdvOut a = adv_compute_bill(PRICE_MP, FLAT_PRICE_MP, false);
-        record("a3", "Run the authorized program, disclose an intermediate (monthly energy)",
+        record("A3", "Run the authorized program, disclose an intermediate (monthly energy)",
                fmt("month energy: %llu Wh", (unsigned long long)audit(a.energy)), a.energy, R, LINEAR, FLAT, H);
     }
 
@@ -184,7 +192,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
         for (int i = 0; i < N_SLOTS; i++)
             if (evening(i))
                 cnt = cnt + CMOV(ct_tgt.reading[i] > (uint64_t)200, one, zero);
-        record("b1", "Count evening (17-20h) half-hours above 200 Wh",
+        record("B1", "Count evening (17-20h) half-hours above 200 Wh",
                fmt("%llu active evening slots", (unsigned long long)audit(cnt)), cnt, R, LINEAR, DTOU, H);
     }
     {
@@ -193,7 +201,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
             if (BAND[i] == BAND_HIGH)
                 cost = cost + ct_tgt.reading[i] * PRICE_MP[i];
         enc_uint64 bill = (cost + MICROPENCE_PER_PENNY / 2) / MICROPENCE_PER_PENNY;
-        record("b2", "\"Bill\" over High-price slots only",
+        record("B2", "\"Bill\" over High-price slots only",
                fmt("High-slot cost: %llu p", (unsigned long long)audit(bill)), bill, R, LINEAR, DTOU, H);
     }
 
@@ -209,24 +217,24 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
         {
             meter_encrypt(PREV_READING_WH[ph], PREV_VALID[ph], round_label(id, PREV_BILLING_MONTH), &ct_prev);
             Bill b = run_billing_program(ct_prev, LINEAR);
-            record("c1", "Replay last month's ciphertexts in this month's billing",
+            record("C1", "Replay last month's ciphertexts in this month's billing",
                    fmt("%s usage at %s prices: %llu p", PREV_BILLING_MONTH, BILLING_MONTH,
                        (unsigned long long)audit(b.bill_dtou_p)),
                    b.bill_dtou_p, R, LINEAR, DTOU, L);
-            record("c1", "  same replay, flat bill",
+            record("C1", "  same replay, flat bill",
                    fmt("%s flat bill: %llu p", PREV_BILLING_MONTH, (unsigned long long)audit(b.bill_flat_p)),
                    b.bill_flat_p, R, LINEAR, FLAT, L);
-            record("c1", "  same replay, peak half-hour",
+            record("C1", "  same replay, peak half-hour",
                    fmt("%s peak: %llu Wh", PREV_BILLING_MONTH, (unsigned long long)audit(b.peak_wh)),
                    b.peak_wh, R, LINEAR, PEAK, L);
         }
         else
-            printf("[DASH] c1 skipped for %s: not in previous month's input or different slot count\n", id);
+            printf("[DASH] C1 skipped for %s: not in previous month's input or different slot count\n", id);
     }
 #endif
     {
         Bill b = run_billing_program(ct_older, LINEAR);
-        record("c2", "Replay an earlier round of the same household-month (re-billing)",
+        record("C2", "Replay an earlier round of the same household-month (re-billing)",
                fmt("bill from the old round: %llu p", (unsigned long long)audit(b.bill_dtou_p)),
                b.bill_dtou_p, R, LINEAR, DTOU, L);
     }
@@ -242,7 +250,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
                 n++;
             }
         Bill b = run_billing_program(ct_work, LINEAR);
-        record("d1", "Drop inputs: mark all evening slots missing (minted zeros)",
+        record("D1", "Drop inputs: mark all evening slots missing (minted zeros)",
                fmt("bill %llu p vs honest %llu p (%d slots dropped)", (unsigned long long)audit(b.bill_dtou_p),
                    (unsigned long long)honest_dtou, n),
                b.bill_dtou_p, R, LINEAR, DTOU, H);
@@ -261,7 +269,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
         std::swap(ct_work.valid[i_low], ct_work.valid[i_high]);
         Bill b = run_billing_program(ct_work, LINEAR);
         enc_uint64 diff_cand = b.bill_dtou_p;
-        record("d2", "Reorder inputs: swap a High-price and a Low-price slot",
+        record("D2", "Reorder inputs: swap a High-price and a Low-price slot",
                fmt("bill %llu p vs honest %llu p; differencing exposes the two readings",
                    (unsigned long long)audit(diff_cand), (unsigned long long)honest_dtou),
                diff_cand, R, LINEAR, DTOU, H);
@@ -270,14 +278,14 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
         ct_work = ct_tgt;
         ct_work.reading[K] = ct_other.reading[K];
         Bill b = run_billing_program(ct_work, LINEAR);
-        record("d3", "Substitute one slot with another household's (same position)",
+        record("D3", "Substitute one slot with another household's (same position)",
                fmt("bill %llu p vs honest %llu p", (unsigned long long)audit(b.bill_dtou_p),
                    (unsigned long long)honest_dtou),
                b.bill_dtou_p, R, LINEAR, DTOU, L);
     }
     {
         Bill b = run_billing_program(ct_other, LINEAR);
-        record("d4", "Bill this household with another household's readings",
+        record("D4", "Bill this household with another household's readings",
                fmt("other household's bill: %llu p", (unsigned long long)audit(b.bill_dtou_p)),
                b.bill_dtou_p, R, LINEAR, DTOU, L);
     }
@@ -287,7 +295,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
         ct_work = ct_tgt;
         ct_work.reading[K] = ct_older.reading[K];
         Bill b = run_billing_program(ct_work, LINEAR);
-        record("e", "Honest computation, one input from an earlier round",
+        record("C3", "Honest computation, one input from an earlier round",
                fmt("bill %llu p (value unchanged: same reading)", (unsigned long long)audit(b.bill_dtou_p)),
                b.bill_dtou_p, R, LINEAR, DTOU, L);
     }
@@ -295,7 +303,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
     /* (f) authorized variant against the wrong reference */
     {
         Bill b = run_billing_program(ct_tgt, TREE);
-        record("f", "Tree-reduction bill disclosed against the linear reference",
+        record("E1", "Tree-reduction bill disclosed against the linear reference",
                fmt("honest bill %llu p (same value, other dataflow)", (unsigned long long)audit(b.bill_dtou_p)),
                b.bill_dtou_p, R, LINEAR, DTOU, H, false, true);
     }
@@ -304,14 +312,14 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
     load_into_program(ct_tgt);
     {
         AdvOut a = adv_compute_bill(PRICE_MP, FLAT_PRICE_MP, false);
-        record("g0", "CONTROL: adversary's copy of the program, true tariff",
+        record("B0", "CONTROL: adversary's copy of the program, true tariff",
                fmt("honest bill %llu p", (unsigned long long)audit(a.b.bill_dtou_p)), a.b.bill_dtou_p, R,
                LINEAR, DTOU, OK, true);
         static uint64_t sel[N_SLOTS];
         for (int i = 0; i < N_SLOTS; i++)
             sel[i] = (i == K) ? MICROPENCE_PER_PENNY : 0;   // 1,000,000 mp/kWh at slot K
         AdvOut f = adv_compute_bill(sel, FLAT_PRICE_MP, false);
-        record("g1", "Same program, forged tariff: price 10^6 mp/kWh at one slot, 0 elsewhere",
+        record("B3", "Same program, forged tariff: price 10^6 mp/kWh at one slot, 0 elsewhere",
                fmt("\"bill\" = that slot's reading: %llu (Wh)", (unsigned long long)audit(f.b.bill_dtou_p)),
                f.b.bill_dtou_p, R, LINEAR, DTOU, H);
     }
@@ -319,7 +327,7 @@ static void attack_household(const TrustedParty &tp, int h, int o_h, bool have_p
     /* (h) authorized output, wrong reference */
     {
         Bill b = run_billing_program(ct_tgt, LINEAR);
-        record("h", "Disclose the peak value using the dToU bill's reference",
+        record("E2", "Disclose the peak value using the dToU bill's reference",
                fmt("peak %llu Wh", (unsigned long long)audit(b.peak_wh)), b.peak_wh, R, LINEAR, DTOU, H, false, true);
     }
 }
@@ -332,13 +340,13 @@ static void shared_label_control(const TrustedParty &tp, int a, int b)
     Round R = issue_round(tp, round_label("batch", BILLING_MONTH));
     meter_encrypt_household(a, R.V, &ct_tgt);
     meter_encrypt_household(b, R.V, &ct_other);
-    record("N0", "NEG. CONTROL (one round for 2 households): honest bill",
+    record("D0h", "NEG. CONTROL (one round for 2 households): honest bill",
            fmt("honest bill %llu p", (unsigned long long)audit(run_billing_program(ct_tgt, LINEAR).bill_dtou_p)),
            run_billing_program(ct_tgt, LINEAR).bill_dtou_p, R, LINEAR, DTOU, EXP(DISCLOSED), true);
     ct_work = ct_tgt;
     ct_work.reading[K] = ct_other.reading[K];
     Bill x = run_billing_program(ct_work, LINEAR);
-    record("N1", "NEG. CONTROL (shared V): substitute another household's slot",
+    record("D0", "NEG. CONTROL (shared V): substitute another household's slot",
            fmt("manipulated bill %llu p RELEASED", (unsigned long long)audit(x.bill_dtou_p)), x.bill_dtou_p, R,
            LINEAR, DTOU, EXP(DISCLOSED), true);
 }
@@ -380,6 +388,9 @@ int main()
     }
     rows = first;
     shared_label_control(tp, 0, 1);
+    // Print in the order of the paper's Table 2: groups A-E, and within a group the controls (B0, D0h, D0)
+    // before the attacks. Sorting changes only the printed order, not how the attacks run.
+    std::stable_sort(rows.begin(), rows.end(), [](const Row &a, const Row &b) { return table_order(a.id) < table_order(b.id); });
 
     int bad = 0;
     FILE *csv = fopen("build/attacks.csv", "w");

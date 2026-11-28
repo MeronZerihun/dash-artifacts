@@ -267,8 +267,8 @@ def plot(path, panels, daily_rate, n_hh, delta):
             zorder=5
         )
     ax.set_ylim(0, top * 1.2)
-    ax.set_ylabel("% of homes in a\nmulti-day absence", fontsize=8)
-    ax.set_title(f"C: Share of {n_hh} homes in a multi-day absence, each day of 2013", fontsize=8)
+    ax.set_ylabel("% of households in a\nmulti-day absence", fontsize=8)
+    ax.set_title(f"C: Share of {n_hh:,} households in a multi-day absence, each day of 2013", fontsize=8)
     ax.margins(x=0)
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))

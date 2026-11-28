@@ -87,7 +87,7 @@ cd ~/dash-artifacts/scripts
   shown in Figure 6, with geometric means.
 - `sweeps/`: final ticks for each sweep configuration, `bill-cycles.csv`, and `output-check.csv`.
 
-`plot-vip-stacked.sh` needs only `pdflatex` with `pgfplots` and `ebgaramond`.
+`plot-vip-stacked.sh` needs only `pdflatex` with `pgfplots`, `libertine` and `newtx`.
 
 **Output check.** Every run compares the simulated program's output with the same binary run natively
 (`<benchmark>.<ext>.out`) and appends the verdict to `results/output-check.txt` in the benchmark directory

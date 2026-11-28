@@ -3,7 +3,8 @@
 #
 #   ./plot-vip-stacked.sh [OUTPUT.pdf]        (default: vip_stacked.pdf, not in git)
 #
-# Needs only pdflatex with pgfplots and ebgaramond (TeX Live). For each VIP-Bench workload, every bar is
+# Needs only pdflatex with pgfplots, libertine and newtx (TeX Live). The figure is drawn at the paper's text width
+# (506 pt) in its font (Linux Libertine), so it is placed without scaling. For each VIP-Bench workload, every bar is
 # normalized to native execution and stacks, from the bottom:
 #   native (1), data confidentiality (se/na), compiler (opt/na), memory (no-hash/na), hash (dash/na),
 #   authenticated encryption (dash-ae/na),
@@ -72,9 +73,10 @@ awk -v memse="$(cat "$WORK/memse.txt")" '
 # pgfplots figure: one group of rectangles per bar.
 {
 cat <<'EOF'
-\documentclass[border=2pt]{standalone}
+\documentclass[10pt,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage{ebgaramond}
+\usepackage[semibold]{libertine}
+\usepackage[libertine]{newtxmath}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.15}
 \definecolor{cNative}{HTML}{FFFFFF}
@@ -86,14 +88,15 @@ cat <<'EOF'
 \begin{document}
 \begin{tikzpicture}
 \begin{axis}[
-  width=16cm, height=5.3cm, scale only axis=false,
-  ymin=0, ymax=15, ytick={0,3,...,15}, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2,
-    /pgf/number format/fixed zerofill},
-  ylabel={Performance Slowdown Over Native}, ylabel style={font=\small},
+  width=517pt, height=4.9cm, scale only axis=false,
+  ymin=0, ymax=15, ytick={0,3,...,15},
+  ylabel={Performance Slowdown\\Over Native}, ylabel style={font=\footnotesize, align=center},
   xmin=0.4, xmax=22.6, xtick={1,...,22}, xtick style={draw=none},
-  x tick label style={rotate=45, anchor=north east, font=\small, inner sep=1pt},
-  tick label style={font=\small},
-  ymajorgrids=false, axis line style={black}, clip=false,
+  x tick label style={rotate=45, anchor=north east, font=\footnotesize\bfseries, inner sep=1pt},
+  tick label style={font=\footnotesize},
+  ymajorgrids=true, major grid style={gray!45, line width=0.3pt},
+  minor y tick num=2, yminorgrids=true, minor grid style={gray!20, line width=0.25pt}, minor tick length=0pt,
+  axis line style={black}, clip=false,
   legend style={at={(0.5,1.02)}, anchor=south, legend columns=-1, font=\footnotesize, draw=black,
     /tikz/every even column/.append style={column sep=5pt}},
   legend image code/.code={\draw[#1, draw=black] (0cm,-0.1cm) rectangle (0.25cm,0.12cm);},
@@ -108,7 +111,7 @@ cat <<'EOF'
 \addlegendentry{Idealized Model}
 EOF
 awk '
-  function seg(x, lo, hi, col) { if (hi > lo) printf "\\draw[fill=%s, draw=black, line width=0.3pt] (axis cs:%.2f,%.4f) rectangle (axis cs:%.2f,%.4f);\n", col, x - 0.35, lo, x + 0.35, hi }
+  function seg(x, lo, hi, col) { if (hi > lo) printf "\\draw[fill=%s, draw=black, line width=0.3pt] (axis cs:%.2f,%.4f) rectangle (axis cs:%.2f,%.4f);\n", col, x - 0.3, lo, x + 0.3, hi }
   { i++; lab[i] = $1
     se = $2; opt = $3; nh = $4; d = $5; ae = $6; id = $7
     seg(i, 0, 1, "cNative"); seg(i, 1, se, "cConf"); seg(i, se, opt, "cComp")

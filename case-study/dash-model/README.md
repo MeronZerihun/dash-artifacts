@@ -27,7 +27,7 @@ make attacks INPUT_DIR=inputs/2013-08 PREV_INPUT_DIR=inputs/2013-07   # real dat
 For the real attack run, generate both months for the SAME households (at least 2):
 `lcl_extract.py ... --household A --household B --month 2013-07 --out-dir inputs/2013-07`, then the same with
 `--month 2013-08 --out-dir inputs/2013-08`. July and August both have 1,488 slots, which the replay row
-needs. Without `PREV_INPUT_DIR`, the cross-month row (c1) is omitted and everything else runs.
+needs. Without `PREV_INPUT_DIR`, the cross-month row (C1) is omitted and everything else runs.
 Defaults: `CXX=g++-5 CC=gcc-5` (C++11), `PY=~/lcl-venv/bin/python`.
 
 `[DASH]` lines report the reference hashes (with a check that they do not depend on

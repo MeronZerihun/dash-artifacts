@@ -114,7 +114,7 @@ This extracts July and August 2013 for the two households used in the paper into
 
 MAC002951 and MAC003157 are the households at the 5th and 95th percentiles of July 2013 consumption, among households with ≥ 98% of the month's readings. `vip-bench/lcl-billing/scripts/make_input.py` makes this selection deterministically.
 
-**What the model is.** `dash_evidence.h` implements the semantics of the paper's Table 1 as C++ types. Each encrypted value carries its data value, a 128-bit dataflow hash (BLAKE3, truncated), and a 64-bit version label, and the only way to read a value is `Enclave::disclose(x, g)`, which models `enc_disclose`. The billing program compiles against these types unmodified. The model checks evidence semantics, not timing. It does not encrypt values, so it models the weaker deployment in which households share a data key; with per-household keys (§3.2 of the paper), the substitutions in d3, d4, and N1 would also fail at decryption.
+**What the model is.** `dash_evidence.h` implements the semantics of the paper's Table 1 as C++ types. Each encrypted value carries its data value, a 128-bit dataflow hash (BLAKE3, truncated), and a 64-bit version label, and the only way to read a value is `Enclave::disclose(x, g)`, which models `enc_disclose`. The billing program compiles against these types unmodified. The model checks evidence semantics, not timing. It does not encrypt values, so it models the weaker deployment in which households share a data key; with per-household keys (§3.2 of the paper), the substitutions in D3, D4, and D0 would also fail at decryption.
 
 **Expected output.**
 
@@ -129,15 +129,15 @@ MAC002951 and MAC003157 are the households at the 5th and 95th percentiles of Ju
 
 | Row(s) in Table 2 | Attack | Refused by |
 |---|---|---|
-| a1–a3 | disclose a reading, a partial sum, or an intermediate of the authorized program | dataflow hash |
-| b1, b2 | run a different computation | dataflow hash |
-| g1 | run the authorized program with a forged tariff | dataflow hash |
-| g0 | control: g1's code with the true tariff (must be released) | — |
-| c1, c2, e | replay an earlier month or round, entirely or for one input | version label |
-| d1, d2 | drop or reorder inputs | dataflow hash |
-| d3, d4 | substitute another household's inputs | version label |
-| f, h | present an authorized output against another output's reference | dataflow hash |
-| N0, N1 | negative controls: two households sharing one round label; the honest bill and the substitution are both released | — |
+| A1–A3 | disclose a reading, a partial sum, or an intermediate of the authorized program | dataflow hash |
+| B0 | control: B3's code with the true tariff (must be released) | — |
+| B1, B2 | run a different computation | dataflow hash |
+| B3 | run the authorized program with a forged tariff | dataflow hash |
+| C1–C3 | replay an earlier month or round, entirely or for one input | version label |
+| D0h, D0 | controls: two households sharing one version label; the honest bill (D0h, not in the paper) and the substitution (D0) are both released | — |
+| D1, D2 | drop or reorder inputs | dataflow hash |
+| D3, D4 | substitute another household's inputs | version label |
+| E1, E2 | present an authorized output against another output's reference | dataflow hash |
 
 ### Mutation testing (§7.2, ~2 min)
 

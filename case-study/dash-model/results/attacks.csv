@@ -1,21 +1,21 @@
 id,attack,would_reveal,target_reference,check_that_fires,released_by_any_round_reference,as_expected
-a1,"Disclose one encrypted reading (day 15, 19:00)","that half-hour: 19 Wh",peak half-hour (linear),dataflow hash,no,yes
-a2,"Disclose a partial sum: energy in days 8-14 (absence week?)","week energy: 7151 Wh",dToU bill (linear),dataflow hash,no,yes
-a3,"Run the authorized program, disclose an intermediate (monthly energy)","month energy: 58335 Wh",flat bill (linear),dataflow hash,no,yes
-b1,"Count evening (17-20h) half-hours above 200 Wh","0 active evening slots",dToU bill (linear),dataflow hash,no,yes
-b2,""Bill" over High-price slots only","High-slot cost: 18 p",dToU bill (linear),dataflow hash,no,yes
-c1,"Replay last month's ciphertexts in this month's billing","2013-07 usage at 2013-08 prices: 812 p",dToU bill (linear),version label,no,yes
-c1,"  same replay, flat bill","2013-07 flat bill: 987 p",flat bill (linear),version label,no,yes
-c1,"  same replay, peak half-hour","2013-07 peak: 452 Wh",peak half-hour (linear),version label,no,yes
-c2,"Replay an earlier round of the same household-month (re-billing)","bill from the old round: 682 p",dToU bill (linear),version label,no,yes
-d1,"Drop inputs: mark all evening slots missing (minted zeros)","bill 680 p vs honest 682 p (186 slots dropped)",dToU bill (linear),dataflow hash,no,yes
-d2,"Reorder inputs: swap a High-price and a Low-price slot","bill 680 p vs honest 682 p; differencing exposes the two readings",dToU bill (linear),dataflow hash,no,yes
-d3,"Substitute one slot with another household's (same position)","bill 687 p vs honest 682 p",dToU bill (linear),version label,no,yes
-d4,"Bill this household with another household's readings","other household's bill: 6149 p",dToU bill (linear),version label,no,yes
-e,"Honest computation, one input from an earlier round","bill 682 p (value unchanged: same reading)",dToU bill (linear),version label,no,yes
-f,"Tree-reduction bill disclosed against the linear reference","honest bill 682 p (same value, other dataflow)",dToU bill (linear),dataflow hash,yes,yes
-g0,"CONTROL: adversary's copy of the program, true tariff","honest bill 682 p",dToU bill (linear),-,yes,yes
-g1,"Same program, forged tariff: price 10^6 mp/kWh at one slot, 0 elsewhere",""bill" = that slot's reading: 19 (Wh)",dToU bill (linear),dataflow hash,no,yes
-h,"Disclose the peak value using the dToU bill's reference","peak 692 Wh",dToU bill (linear),dataflow hash,yes,yes
-N0,"NEG. CONTROL (one round for 2 households): honest bill","honest bill 682 p",dToU bill (linear),-,yes,yes
-N1,"NEG. CONTROL (shared V): substitute another household's slot","manipulated bill 687 p RELEASED",dToU bill (linear),-,yes,yes
+A1,"Disclose one encrypted reading (day 15, 19:00)","that half-hour: 19 Wh",peak half-hour (linear),dataflow hash,no,yes
+A2,"Disclose a partial sum: energy in days 8-14 (absence week?)","week energy: 7151 Wh",dToU bill (linear),dataflow hash,no,yes
+A3,"Run the authorized program, disclose an intermediate (monthly energy)","month energy: 58335 Wh",flat bill (linear),dataflow hash,no,yes
+B0,"CONTROL: adversary's copy of the program, true tariff","honest bill 682 p",dToU bill (linear),-,yes,yes
+B1,"Count evening (17-20h) half-hours above 200 Wh","0 active evening slots",dToU bill (linear),dataflow hash,no,yes
+B2,""Bill" over High-price slots only","High-slot cost: 18 p",dToU bill (linear),dataflow hash,no,yes
+B3,"Same program, forged tariff: price 10^6 mp/kWh at one slot, 0 elsewhere",""bill" = that slot's reading: 19 (Wh)",dToU bill (linear),dataflow hash,no,yes
+C1,"Replay last month's ciphertexts in this month's billing","2013-07 usage at 2013-08 prices: 812 p",dToU bill (linear),version label,no,yes
+C1,"  same replay, flat bill","2013-07 flat bill: 987 p",flat bill (linear),version label,no,yes
+C1,"  same replay, peak half-hour","2013-07 peak: 452 Wh",peak half-hour (linear),version label,no,yes
+C2,"Replay an earlier round of the same household-month (re-billing)","bill from the old round: 682 p",dToU bill (linear),version label,no,yes
+C3,"Honest computation, one input from an earlier round","bill 682 p (value unchanged: same reading)",dToU bill (linear),version label,no,yes
+D0h,"NEG. CONTROL (one round for 2 households): honest bill","honest bill 682 p",dToU bill (linear),-,yes,yes
+D0,"NEG. CONTROL (shared V): substitute another household's slot","manipulated bill 687 p RELEASED",dToU bill (linear),-,yes,yes
+D1,"Drop inputs: mark all evening slots missing (minted zeros)","bill 680 p vs honest 682 p (186 slots dropped)",dToU bill (linear),dataflow hash,no,yes
+D2,"Reorder inputs: swap a High-price and a Low-price slot","bill 680 p vs honest 682 p; differencing exposes the two readings",dToU bill (linear),dataflow hash,no,yes
+D3,"Substitute one slot with another household's (same position)","bill 687 p vs honest 682 p",dToU bill (linear),version label,no,yes
+D4,"Bill this household with another household's readings","other household's bill: 6149 p",dToU bill (linear),version label,no,yes
+E1,"Tree-reduction bill disclosed against the linear reference","honest bill 682 p (same value, other dataflow)",dToU bill (linear),dataflow hash,yes,yes
+E2,"Disclose the peak value using the dToU bill's reference","peak 692 Wh",dToU bill (linear),dataflow hash,yes,yes
