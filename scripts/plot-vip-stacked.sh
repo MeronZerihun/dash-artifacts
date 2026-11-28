@@ -88,7 +88,7 @@ cat <<'EOF'
 \begin{document}
 \begin{tikzpicture}
 \begin{axis}[
-  width=517pt, height=4.9cm, scale only axis=false,
+  width=517pt, height=4.5cm, scale only axis=false,
   ymin=0, ymax=15, ytick={0,3,...,15},
   ylabel={Performance Slowdown\\Over Native}, ylabel style={font=\footnotesize, align=center},
   xmin=0.4, xmax=22.6, xtick={1,...,22}, xtick style={draw=none},
