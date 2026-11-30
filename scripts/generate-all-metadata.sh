@@ -28,6 +28,12 @@ if [ -z "$copy_dir" ] || [ "$copy_dir" = "." ] || [ "$copy_dir" = "bin" ]; then
   exit 1
 fi
 
+# Intel Pin is not redistributed with the artifact: taint-tool/setup-pin.sh downloads it.
+if [ ! -x "$PIN_DIR/pin" ]; then
+  echo "ERROR: no Pin kit in $PIN_DIR (run $PIN_DIR/setup-pin.sh first; see $PIN_DIR/README.md)"
+  exit 1
+fi
+
 # Build Instruction Taint tracking tool
 $PIN_DIR/source/tools/InsnTagging/build_tool.sh
 

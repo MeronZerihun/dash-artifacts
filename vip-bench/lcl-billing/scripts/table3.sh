@@ -7,7 +7,7 @@
 #     GHZ          simulated clock frequency                          (default: 2.5)
 #
 # Reads the [LCL] timing lines that lcl-billing prints, one per timed bill:
-#   [LCL] reduction=linear household=MAC002951 month=2013-07 slots=1488 cycles=482438
+#   [LCL] reduction=linear household=MAC002951 month=2013-07 slots=1488 cycles=482348
 # For each configuration it reports the mean cycles per bill over the households
 # (linear reduction), the time per bill, the spread between households (max-min over
 # mean), and the cost of the tree reduction relative to the linear one.

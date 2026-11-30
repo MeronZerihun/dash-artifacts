@@ -59,6 +59,7 @@
         }, 
         "redirect_paths": [], 
         "symbolfile": "", 
+        "kvm_vm": null, 
         "readfile": "", 
         "thermal_model": null, 
         "cxx_class": "System", 
@@ -1783,7 +1784,7 @@
                 "maxStackSize": 67108864, 
                 "ppid": 0, 
                 "type": "Process", 
-                "cwd": "/root/dash/vip-bench/lcl-billing/bin", 
+                "cwd": "/tmp/claude-0/-root-dash/b4d37ea3-ca39-4717-aeb9-144941a42c03/scratchpad/repeats/dash", 
                 "pgid": 100, 
                 "simpoint": 0, 
                 "euid": 100, 
@@ -1830,9 +1831,9 @@
             "LQEntries": 32
         }, 
         "multi_thread": false, 
-        "exit_on_work_items": false, 
+        "num_work_ids": 16, 
         "work_item_id": -1, 
-        "num_work_ids": 16
+        "exit_on_work_items": false
     }, 
     "time_sync_period": 100000000000, 
     "eventq_index": 0, 

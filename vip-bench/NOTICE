@@ -1,0 +1,13 @@
+VIP-Bench (modified for the Dash paper)
+
+This directory is derived from the VIP Benchmark Suite (VIP-Bench), (C) 2019-2021 the VIP Benchmark team,
+available under the Apache License, version 2.0 (see LICENSE and ORIGINAL-README.md, "Licensing Details").
+
+Modifications for Dash (2026): the benchmarks were changed to use Dash's encrypted data layouts (integer taint
+markers, branch-free logic, the encrypted libraries under lib/ and the configurations under configs/), build and
+run scripts were adapted to the Dash experiment workflow, and the lcl-billing workload was added. The modified
+and added files are distributed under the same Apache License, version 2.0.
+
+lcl-billing/lcl_input.h and the lcl-billing binaries contain readings from the Low Carbon London project
+(UK Power Networks, "SmartMeter Energy Consumption Data in London Households", London Datastore), licensed
+under CC-BY; see lcl-billing/README.md. The readings were converted to Wh per half-hour slot.

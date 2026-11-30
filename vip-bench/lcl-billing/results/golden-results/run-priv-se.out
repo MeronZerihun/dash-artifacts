@@ -1,12 +1,13 @@
 gem5 Simulator System.  http://gem5.org
 gem5 is copyrighted software; use the --copyright option for details.
 
-gem5 compiled Nov  3 2026 23:39:00
-gem5 started Nov  4 2026 00:11:13
-gem5 executing on 4e637f38a7ae, pid 2201422
-command line: /root/dash/priv-gem5/build/X86/gem5.opt --debug-flags=ExecEnable,csd --debug-file=debug.out --stats-file=stats.txt /root/dash/priv-gem5/configs/priv/vip-bench/lcl-billing-enc.py 3
+gem5 compiled Nov 30 2026 15:27:53
+gem5 started Nov 30 2026 15:28:47
+gem5 executing on 4e637f38a7ae, pid 906011
+command line: /tmp/rerun/g5-se/build/X86/gem5.opt --debug-flags=ExecEnable --debug-file=/dev/null --stats-file=stats.txt /tmp/rerun/g5-se/configs/priv/vip-bench/lcl-billing-enc.py 3
 
+info: Standard input is not a terminal, disabling listeners.
 Encrypted latency: 3
 Global frequency set at 1000000000000 ticks per second
 Beginning simulation!
-Exiting @ tick %i because %s 1616558000 exiting with last active thread context
+Exiting @ tick %i because %s 1620191200 exiting with last active thread context

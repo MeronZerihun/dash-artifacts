@@ -1773,7 +1773,7 @@
                 "maxStackSize": 67108864, 
                 "ppid": 0, 
                 "type": "Process", 
-                "cwd": "/root/dash/vip-bench/lcl-billing/bin", 
+                "cwd": "/tmp/claude-0/-root-dash/b4d37ea3-ca39-4717-aeb9-144941a42c03/scratchpad/repeats/se", 
                 "pgid": 100, 
                 "simpoint": 0, 
                 "euid": 100, 

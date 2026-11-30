@@ -8,7 +8,7 @@ dToU bill (pence): 6348
 Flat-tariff bill (pence): 7125
 Peak half-hour (Wh): 1545
 High-band energy (Wh): 12054
-[LCL] reduction=linear household=MAC002951 month=2013-07 slots=1488 cycles=104406
-[LCL] reduction=linear household=MAC003157 month=2013-07 slots=1488 cycles=104410
-[LCL] reduction=tree household=MAC002951 month=2013-07 slots=1488 cycles=152959
-[LCL] reduction=tree household=MAC003157 month=2013-07 slots=1488 cycles=153079
+[LCL] reduction=linear household=MAC002951 month=2013-07 slots=1488 cycles=104587
+[LCL] reduction=linear household=MAC003157 month=2013-07 slots=1488 cycles=104621
+[LCL] reduction=tree household=MAC002951 month=2013-07 slots=1488 cycles=153239
+[LCL] reduction=tree household=MAC003157 month=2013-07 slots=1488 cycles=153080

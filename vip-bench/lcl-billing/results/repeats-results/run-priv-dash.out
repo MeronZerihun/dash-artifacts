@@ -1,12 +1,32 @@
 gem5 Simulator System.  http://gem5.org
 gem5 is copyrighted software; use the --copyright option for details.
 
-gem5 compiled Nov  4 2026 04:53:50
-gem5 started Nov  4 2026 04:54:33
-gem5 executing on 4e637f38a7ae, pid 2370565
-command line: /root/dash/priv-gem5/build/X86/gem5.opt --debug-flags=ExecEnable,csd --debug-file=debug.out --stats-file=stats.txt /root/dash/priv-gem5/configs/priv/vip-bench/lcl-billing-enc.py 4
+gem5 compiled Nov 23 2026 14:15:01
+gem5 started Nov 25 2026 07:26:07
+gem5 executing on 4e637f38a7ae, pid 2489241
+command line: /root/dash-fix/dash/build/X86/gem5.opt --debug-flags=ExecEnable --debug-file=/dev/null --stats-file=stats.txt /root/dash-fix/dash/configs/priv/vip-bench/lcl-billing-enc.py 4
 
+info: Standard input is not a terminal, disabling listeners.
 Encrypted latency: 4
 Global frequency set at 1000000000000 ticks per second
+warn: Sockets disabled, not accepting gdb connections
 Beginning simulation!
-Exiting @ tick %i because %s 3031186000 exiting with last active thread context
+info: Entering event queue @ 0.  Starting simulation...
+writing vis file to ext/dramsim2/DRAMSim2//results//DDR3_micron_32M_8B_x8_sg15/4GB.1Ch.2R.scheme2.open_page.32TQ.32CQ.RtB.pRank.vis
+warn: ignoring syscall access(...)
+warn: ignoring syscall access(...)
+warn: ignoring syscall access(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall access(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall access(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall access(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall mprotect(...)
+warn: ignoring syscall mprotect(...)
+Exiting @ tick %i because %s 3031217600 exiting with last active thread context

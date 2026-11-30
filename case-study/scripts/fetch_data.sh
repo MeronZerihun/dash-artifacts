@@ -7,15 +7,17 @@
 # The readings are filtered straight out of the zip (unzip -p | awk), so the
 # ~10 GB of extracted CSVs never touch the disk. Downloads resume if interrupted
 # and are skipped if already complete. Writes data-manifest.txt with sizes,
-# SHA-256 checksums and row/household counts, for the paper and the artifact.
+# SHA-256 checksums and row/household counts, and checks the checksums
+# against the expected ones (it fails on a mismatch).
 #
 # Usage (from the top of the lcl-billing repository):
-#   scripts/fetch_data.sh [--data-dir DIR] [--zip FILE] [--no-download] [--delete-zip]
+#   scripts/fetch_data.sh [--data-dir DIR] [--zip FILE] [--no-download] [--delete-zip] [--no-verify]
 #
 #   --data-dir DIR   where downloads go                      (default: data)
 #   --zip FILE       use an already-downloaded readings zip
 #   --no-download    don't download; use files already in --data-dir
 #   --delete-zip     delete the readings zip after a successful filter
+#   --no-verify      do not fail if the checksums differ from the expected ones (README)
 #
 # Data: Low Carbon London, UK Power Networks, via the London Datastore (CC-BY).
 set -eu
@@ -24,6 +26,7 @@ DATA_DIR=data
 ZIP=""
 DOWNLOAD=1
 DELETE_ZIP=0
+VERIFY=1
 
 BASE=https://data.london.gov.uk/download/vqm0d
 ZIP_URL="$BASE/04feba67-f1a3-4563-98d0-f3071e3d56d1/Partitioned%20LCL%20Data.zip"
@@ -38,7 +41,8 @@ while [ $# -gt 0 ]; do
     --zip) ZIP=$2; shift ;;
     --no-download) DOWNLOAD=0 ;;
     --delete-zip) DELETE_ZIP=1 ;;
-    -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --no-verify) VERIFY=0 ;;
+    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) die "unknown option: $1 (see --help)" ;;
   esac
   shift
@@ -136,6 +140,32 @@ echo "$rows readings from $households dToU households ($first ... $last)"
   done
 } > "$MANIFEST"
 echo "checksums and counts written to $MANIFEST"
+
+# ---- 4. check against the expected checksums -------------------------------
+# SHA-256 of the files as downloaded in November 2026 (README, "Expected checksums"). The filtered CSV and the
+# tariff schedule must match. The zip is only compared: if the London Datastore repackages it, its checksum
+# changes but the filtered CSV does not.
+step "Checking checksums"
+SHA_ZIP=149a6a9c43c622fd0a14b7d11be055665317d3018d9fb7e1043bd51420bfaea5
+SHA_TARIFF=8a2eff6dcb737aee96cfa6c357d2947604d7f812896405c2ab5f98433d2cb150
+SHA_CSV=d0ca5d4692025b77a0d56990c79506e3047f5a3ce114cc03b2dc60e7cdc81c51
+sha_of() { awk -v f="$1" '$3 == f { print $1 }' "$MANIFEST"; }
+bad=0
+check() {   # check FILE EXPECTED REQUIRED
+  local got; got=$(sha_of "$1")
+  if [ "$got" = "$2" ]; then echo "  ok        $1"
+  elif [ "$3" = required ]; then echo "  MISMATCH  $1: sha256 $got, expected $2" >&2; bad=1
+  else echo "  differs   $1 (sha256 $got; the zip may have been repackaged, the filtered CSV decides)"; fi
+}
+if [ "$VERIFY" = 1 ]; then
+  check "$ZIP" "$SHA_ZIP" optional
+  check "$TARIFF" "$SHA_TARIFF" required
+  check "$OUT" "$SHA_CSV" required
+  [ "$bad" = 0 ] || die "the data differ from the paper's (see above; --no-verify skips this check)"
+  echo "data match the paper's checksums"
+else
+  echo "skipped (--no-verify)"
+fi
 
 if [ "$DELETE_ZIP" = 1 ]; then
   rm -f "$ZIP"; echo "deleted $ZIP (its checksum is kept in $MANIFEST)"

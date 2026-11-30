@@ -11,7 +11,7 @@ This repository holds the software side of the Dash paper's smart-meter billing 
 The performance results (§7.3) come from gem5 and live in the VIP-Bench repository; see [Performance](#performance-73).
 
 * The **billing program** (`dash-model/bench/lcl-billing.cpp`) is the VIP-Bench workload `vip-bench/lcl-billing`. It computes four outputs per household-month: the dynamic time-of-use (dToU) bill, the bill under a flat tariff, the peak half-hour, and the energy used in High-price half-hours.
-* The **data** are the Low Carbon London (LCL) trial's half-hourly readings, published by UK Power Networks under CC-BY. This repository does not contain them; `make data` downloads them and records checksums.
+* The **data** are the Low Carbon London (LCL) trial's half-hourly readings, published by UK Power Networks under CC-BY. This repository does not contain them; `make data` downloads them and verifies their checksums.
 * The **input-extraction script** (`dash-model/scripts/lcl_extract.py`) turns one month of one or more households' readings into `lcl_input.h` for the program. It also writes `lcl-billing.out`, the expected bills from an independent Python implementation of the same billing rules.
 
 The billing program and the extraction script are byte-identical copies of the ones in `vip-bench/lcl-billing`, so the security and performance evaluations run the same code. `dash-model/SOURCES.sha256` pins both, and `make security` checks them.
@@ -21,7 +21,7 @@ lcl-billing/
 ├── README.md
 ├── Makefile               make synth | data | harm | security | all | clean
 ├── scripts/
-│   └── fetch_data.sh      download and filter the LCL data into data/, record checksums
+│   └── fetch_data.sh      download and filter the LCL data into data/, verify checksums
 ├── data/                  created by `make data`, not in git
 ├── harm/                  §3.1 and Fig. 2: what the readings reveal
 │   ├── build_cache.py     CSV → compact NumPy cache (harm/lcl_cache_2013.npz)
@@ -74,7 +74,7 @@ This runs `scripts/fetch_data.sh`. It downloads the LCL readings (~760 MB zip) a
 * `data/tariffs.xlsx`: the trial's price for every half-hour
 * `data/data-manifest.txt`: source URLs, SHA-256 checksums, and row and household counts
 
-Compare the checksums with [ours](#expected-checksums). If you already have the zip, use `scripts/fetch_data.sh --zip FILE --no-download` (with `tariffs.xlsx` in `data/`).
+The script then checks the checksums of the tariff schedule and the filtered CSV against [ours](#expected-checksums) and stops with an error if they differ (`--no-verify` skips this). A different zip checksum alone only prints a note. If you already have the zip, use `scripts/fetch_data.sh --zip FILE --no-download` (with `tariffs.xlsx` in `data/`).
 
 ## 3. What the readings reveal: §3.1 and Fig. 2 (~1 min)
 
@@ -156,7 +156,7 @@ To run individual steps by hand, see the targets in `dash-model/Makefile` (`test
 
 ## Performance (§7.3)
 
-The cost of a bill is measured in gem5 with the same billing program, as the VIP-Bench workload `vip-bench/lcl-billing` (`vip-bench/lcl-billing` in this artifact). Its README describes how to generate the July 2013 input, run the native, SE, and Dash configurations, and compute the cost per bill from the expected output in `vip-bench/lcl-billing/results/`.
+The cost of a bill is measured in gem5 with the same billing program, as the VIP-Bench workload `vip-bench/lcl-billing` in this artifact. Its README describes how to generate the July 2013 input, run the native, SE, and Dash configurations, and compute the cost per bill from the expected output in `vip-bench/lcl-billing/results/`.
 
 ## Expected checksums
 
@@ -172,4 +172,4 @@ The filtered CSV holds 18,893,403 readings from 1,117 households. If the London 
 
 ## License and attribution
 
-Code: <LICENSE>. BLAKE3 (`dash-model/blake3/`): CC0 1.0 or Apache 2.0. Data: Low Carbon London project, UK Power Networks, "SmartMeter Energy Consumption Data in London Households", London Datastore, CC-BY.
+Code: MIT (see `LICENSE`). BLAKE3 (`dash-model/blake3/`): CC0 1.0 or Apache 2.0. Data: Low Carbon London project, UK Power Networks, "SmartMeter Energy Consumption Data in London Households", London Datastore, CC-BY.

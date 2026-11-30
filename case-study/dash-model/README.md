@@ -1,6 +1,6 @@
 # lcl-dash-model: functional model of Dash's evidence semantics
 
-Runs the **unmodified** `bench/lcl-billing.cpp` (SHA-256 in `bench/SOURCE.sha256`)
+Runs the **unmodified** `bench/lcl-billing.cpp` (SHA-256 in `SOURCES.sha256`)
 on encrypted values that carry Dash evidence: value + 128-bit dataflow hash
 (BLAKE3, truncated) + 64-bit version label. Disclosure goes only through
 `Enclave::disclose(x, g)`. This is a semantic model, not a timing model:
@@ -57,7 +57,21 @@ perfectly regular routines never flagged; timer loads never cause false absences
 check sees planted trips AND shows no spike when there are none (null test); bills vs
 lcl_extract.py (needs `make synth-test` in ../lcl-dash-model, or DASH_MODEL_DIR set).
 
-[TODO] Add about allow_repeats
+## Repeated households (`--allow-repeats`)
+By default `scripts/lcl_extract.py` drops repeated household IDs: if the same ID is given twice (with `--household`
+or in `--households-file`), only its first occurrence is kept, in the order given. With `--allow-repeats` the
+repeats are kept, so the generated `lcl_input.h` (and the expected `lcl-billing.out`) hold the same household's
+readings in several positions, and the program bills it once per position, each as its own round.
+
+This exists for one timing diagnostic, not for the security evaluation: the repeated-household run of the paper
+(§7.5) bills household MAC003157 in both timed positions, to show that the small cycle difference between the two
+timed bills comes from their position in the run, not from the readings. Its binaries and gem5 output are in
+`vip-bench/lcl-billing/bin-repeats/` and `results/repeats-results/`. To generate its input from this folder, after `make data`:
+
 ```bash
-~/lcl-venv/bin/python scripts/lcl_extract.py --readings lcl_dtou_2013.csv --tariff tariffs.xlsx     --household MAC003157 --household MAC003157     --month 2013-07 --allow-repeats
+mkdir -p inputs/repeats
+~/lcl-venv/bin/python scripts/lcl_extract.py --readings ../data/lcl_dtou_2013.csv --tariff ../data/tariffs.xlsx \
+    --household MAC003157 --household MAC003157 --month 2013-07 --allow-repeats --out-dir inputs/repeats
 ```
+
+The functional model needs no repeated input: `make test` and `make attacks` use two different households.

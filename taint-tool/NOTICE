@@ -1,0 +1,13 @@
+Licensing of taint-tool/
+
+- source/tools/InsnTagging/taint_global_ciphertexts.cpp is derived from "Example 3" of Jonathan Salwan's
+  "Taint analysis and pattern matching with Pin" (http://shell-storm.org, 2013; see the file's header), which
+  carries no licence statement of its own. The Dash authors' changes to it, and the scripts build_tool.sh,
+  get_insn_taint.sh and get_section_addresses.py, are under the MIT License (../LICENSE).
+- source/tools/InsnTagging/makefile and makefile.rules follow the Intel Pin 3.14 kit's tool template. Files under
+  a Pin kit's source/tools/ are Redistributables under the Intel End User License Agreement shipped with the kit
+  (licensing/EULA.txt and licensing/redist.txt).
+- Intel Pin itself is not included. setup-pin.sh downloads it from Intel; it is licensed under the Intel End User
+  License Agreement in the kit's licensing/ folder.
+- mnist-cnn.kan and mnist-test-x.knd are input files of the VIP-Bench workload mnist-cnn (Apache License 2.0,
+  ../vip-bench/LICENSE).

@@ -1,6 +1,6 @@
 # lcl-billing: monthly smart-meter billing on Low Carbon London data
 
-This VIP-Bench workload produces the performance results of the Dash paper's billing case study (§7.3, cost per bill). It bills households under the dynamic time-of-use (dToU) tariff of the Low Carbon London (LCL) trial, using their half-hourly readings. The same program, run on a functional model of Dash, produces the security results (§7.2, Table 2); that model lives in the separate `lcl-billing` repository (anonymized: <ANON LINK: lcl-billing>).
+This VIP-Bench workload produces the performance results of the Dash paper's billing case study (§7.3, cost per bill). It bills households under the dynamic time-of-use (dToU) tariff of the Low Carbon London (LCL) trial, using their half-hourly readings. The same program, run on a functional model of Dash, produces the security results (§7.2, Table 2); that model is in the `case-study/` folder of this artifact.
 
 ## What the program does
 
@@ -16,7 +16,7 @@ The program never branches on encrypted data. It sums over the month with either
 One executable bills every household in `lcl_input.h` for the same month. For each reduction it runs one untimed warm-up bill, then one timed bill per household; each household is a separate Dash computation round. It prints each household's bills once (after checking that both reductions agree), then one timing line per timed bill:
 
 ```text
-[LCL] reduction=linear household=MAC002951 month=2013-07 slots=1488 cycles=482438
+[LCL] reduction=linear household=MAC002951 month=2013-07 slots=1488 cycles=482348
 ```
 
 Cycles are read with `rdtsc` around the billing computation only, excluding loading the ciphertexts and disclosing the outputs. Inside gem5 these are simulated cycles; natively they are the host's TSC and not meaningful for performance.
@@ -52,7 +52,7 @@ cd ~/dash-artifacts/vip-bench/lcl-billing
 scripts/fetch_data.sh
 ```
 
-This downloads the readings (~760 MB zip, into `lcl-data/`) and the tariff schedule from the London Datastore, filters the dToU households' 2013 readings into `lcl_dtou_2013.csv` (~900 MB), and records checksums in `data-manifest.txt`. If you already ran `make data` in the `lcl-billing` repository, link its files instead:
+This downloads the readings (~760 MB zip, into `lcl-data/`) and the tariff schedule from the London Datastore, filters the dToU households' 2013 readings into `lcl_dtou_2013.csv` (~900 MB), records checksums in `data-manifest.txt`, and checks them against the expected ones (listed in the case study README, "Expected checksums"); it stops with an error if the tariff schedule or the filtered CSV differ. If you already ran `make data` in the `lcl-billing` repository, link its files instead:
 
 ```bash
 ln -s ~/dash-artifacts/case-study/data/lcl_dtou_2013.csv ~/dash-artifacts/case-study/data/tariffs.xlsx .
@@ -99,8 +99,8 @@ For the paper's runs this prints:
 ```text
 Configuration  Cycles per bill   Time per bill     Spread    Tree / linear
 Native                   36156         14.5 us      4.31%           1.672x
-SE                      104408         41.8 us     <0.01%           1.466x
-Dash                    482794        193.1 us      0.15%           1.420x
+SE                      104604         41.8 us      0.03%           1.464x
+Dash                    482792        193.1 us      0.18%           1.419x
 
 Dash / SE:     4.62x
 Dash / Native: 13.35x
@@ -113,7 +113,7 @@ Dash / Native: 13.35x
 Because the program never branches on encrypted data, its encrypted instruction stream depends only on the number of half-hours, not on the readings (§7.5 of the paper). Two observations in this folder support this:
 
 * **Same instruction stream.** The two-household binaries (`bin-golden/`) and the repeated-household binaries (`bin-repeats/`) have different readings compiled in, yet their Pin instruction tags (`lcl-billing.enc.taints`) are byte-identical, and gem5 commits exactly the same number of encrypted operations of every class in both runs (`op_class_0::Encrypt*` in `stats.txt`).
-* **Same cycles for the same position.** `results/repeats-results` bills one household (MAC003157) in both timed positions. It reproduces the main run's cycle counts exactly, position by position: 104,406 and 104,410 cycles under SE, and 482,438 and 483,151 under Dash. The small spread between households therefore comes from the order of the timed bills, not from their readings. Native execution, which branches on the readings, differs by 4.3% between the two households.
+* **Same cycles for the same position.** `results/repeats-results` bills one household (MAC003157) in both timed positions. It reproduces the main run's cycle counts exactly, position by position: 104,587 and 104,621 cycles under SE, and 482,348 and 483,237 under Dash. The small spread between households therefore comes from the order of the timed bills, not from their readings. Native execution, which branches on the readings, differs by 4.3% between the two households.
 
 To reproduce the repeated-household run, generate its input, then rerun step 3 for `se` and `dash`:
 
