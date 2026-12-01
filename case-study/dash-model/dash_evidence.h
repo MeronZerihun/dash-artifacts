@@ -10,7 +10,7 @@ H is BLAKE3 truncated to 128 bits (the paper's hash engine and hash width).
 
 Two semantics the paper's Table 1 does not spell out, fixed here:
   1. Encrypted constants minted by the program (e.g. `VIP_ENCUINT64 zero = 0`)
-     get L = H(MINT || value) and the public label V_PUB. V_PUB is neutral
+     get L = H(CONST || value) and the public label V_PUB. V_PUB is neutral
      in propagation (an operand with V_PUB does not affect Vr) and never
      equals a round label, so a value built only from constants can never be
      disclosed.
@@ -64,7 +64,7 @@ namespace dash
 
     enum OpId : uint8_t
     {
-        OP_MINT = 0x01, // program encrypts a public constant
+        OP_CONST = 0x01, // program encrypts a public constant
         OP_ADD = 0x10,
         OP_SUB = 0x11,
         OP_MUL = 0x12,
@@ -523,7 +523,7 @@ namespace dash
             stats().mints++;
             Hasher h;
             h.pub(c);
-            return mk(c, h.done(OP_MINT), V_PUB);
+            return mk(c, h.done(OP_CONST), V_PUB);
         }
 
         // enc op enc
