@@ -205,8 +205,8 @@ def plot(path, panels, daily_rate, n_hh, delta):
         "ps.fonttype": 42,
     })
 
-    fig = plt.figure(figsize=(7.0, 4.6))
-    gs = GridSpec(2, 3, height_ratios=[1.35, 1], width_ratios=[1, 1, 0.05], hspace=0.55, wspace=0.12)
+    fig = plt.figure(figsize=(7.0, 2.7))
+    gs = GridSpec(2, 3, height_ratios=[1.25, 1], width_ratios=[1, 1, 0.05], hspace=0.9, wspace=0.12)
     vmax = max(float(np.nanmax(p["m"])) for p in panels)
     norm = LogNorm(vmin=10, vmax=max(vmax, 100))
     for k, p in enumerate(panels):
@@ -267,7 +267,7 @@ def plot(path, panels, daily_rate, n_hh, delta):
             zorder=5
         )
     ax.set_ylim(0, top * 1.2)
-    ax.set_ylabel("% of households in a\nmulti-day absence", fontsize=8)
+    ax.set_ylabel("% of households", fontsize=8)
     ax.set_title(f"C: Share of {n_hh:,} households in a multi-day absence, each day of 2013", fontsize=8)
     ax.margins(x=0)
     ax.xaxis.set_major_locator(mdates.MonthLocator())
